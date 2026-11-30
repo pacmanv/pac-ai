@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { fontsReady, fx } from '../fx/motion'
 import { createPixelText, type PixelText } from '../fx/pixelText'
+import { whenIntroDone } from '../fx/intro'
 import markUrl from '../assets/pac-ai-mark.svg'
 import { CONTACT_EMAIL, CTA, INSTAGRAM, YEAR } from './content'
 import { PAGES, linkHandler, type PagePath } from './routes'
@@ -48,14 +49,11 @@ export function Header({
   onNavigate,
   menuButton,
   reduced,
-  introDelay,
 }: {
   current: PagePath
   onNavigate: Navigate
   menuButton: ReactNode
   reduced: boolean
-  /** seconds until the intro loader lifts, when the name first pixelates in */
-  introDelay: number
 }) {
   const [hidden, setHidden] = useState(false)
   const [solid, setSolid] = useState(false)
@@ -67,6 +65,7 @@ export function Header({
     if (reduced || !name) return
     let px: PixelText | null = null
     let dead = false
+    let offIntro = () => {}
     const onNavigateStart = () => px?.reveal(0.12)
     // hovering the logo bursts the name into pixels and back (at most every 1.5s)
     let nextHover = 0
@@ -80,17 +79,17 @@ export function Header({
     fontsReady.then(() => {
       if (dead) return
       px = createPixelText(name, { startVisible: true, stagger: 0.06, speed: 0.9, blockScale: 2.8 })
-      px.reveal(introDelay)
+      // bursts as the intro lifts (or right away when there is no intro)
+      offIntro = whenIntroDone(() => px?.reveal(0.4))
     })
     window.addEventListener(NAVIGATE_EVENT, onNavigateStart)
     return () => {
       dead = true
+      offIntro()
       window.removeEventListener(NAVIGATE_EVENT, onNavigateStart)
       brand?.removeEventListener('pointerenter', onEnter)
       px?.destroy()
     }
-    // the intro delay only matters on first mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced])
 
   useEffect(() => {

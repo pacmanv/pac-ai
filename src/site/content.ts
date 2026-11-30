@@ -6,7 +6,7 @@
  */
 
 /** The contact form opens a pre-filled email to this address. */
-export const CONTACT_EMAIL = 'packot06@gmail.com'
+export const CONTACT_EMAIL = 'pacinprogress87@gmail.com'
 
 export const INSTAGRAM = { handle: '@pacmanv', url: 'https://www.instagram.com/pacmanv/' }
 
@@ -67,8 +67,12 @@ export const CONTACT = {
   lead: 'Tell me about the idea, however rough. You will hear back within a couple of days.',
   fields: {
     name: 'Your name',
+    email: 'Your email',
     idea: 'What do you want to build?',
     send: 'Send it',
+    sending: 'Sending',
   },
+  sent: { title: 'Message sent.', body: 'Thanks, {name}. I will reply to {email} within a couple of days.', again: 'Send another' },
+  failed: 'That did not go through. Email me directly at {email} and I will get back to you.',
   orEmail: 'Or reach me directly',
 }
