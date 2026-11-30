@@ -63,7 +63,8 @@ export default function Contact({ reduced, delay }: { reduced: boolean; delay: n
             <span className="eyebrow__dot" /> {CONTACT.orEmail}
           </p>
           <a className="contact__email" href={`mailto:${CONTACT_EMAIL}`} data-cursor="Write">
-            {CONTACT_EMAIL}
+            {CONTACT_EMAIL.split('@')[0]}
+            <wbr />@{CONTACT_EMAIL.split('@')[1]}
           </a>
           <a className="contact__social" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" data-cursor="Follow">
             Instagram {INSTAGRAM.handle} <span aria-hidden="true">↗</span>

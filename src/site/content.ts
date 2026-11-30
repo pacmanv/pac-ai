@@ -6,7 +6,7 @@
  */
 
 /** The contact form opens a pre-filled email to this address. */
-export const CONTACT_EMAIL = 'packot06@gmail.com'
+export const CONTACT_EMAIL = 'pacinprogress87@gmail.com'
 
 export const INSTAGRAM = { handle: '@pacmanv', url: 'https://www.instagram.com/pacmanv/' }
 
