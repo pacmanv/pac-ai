@@ -5,6 +5,7 @@ import { Cursor } from './fx/Cursor'
 import { ShaderField } from './fx/ShaderField'
 import { fontsReady, fx, lockScroll, scrollToTop, startSmoothScroll } from './fx/motion'
 import { createPixelText, type PixelText } from './fx/pixelText'
+import { introSeenBefore, markIntroDone } from './fx/intro'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import About from './pages/About'
@@ -16,6 +17,8 @@ import { usePrefersReducedMotion } from './lib/useReducedMotion'
 
 /** seconds the intro loader holds the first page */
 const INTRO = 2.6
+/** seconds before the page entrance plays on a repeat visit (no intro) */
+const RETURN_DELAY = 0.25
 /** seconds after a page swap before its entrance plays (the wipe is lifting) */
 const ENTER = 1.05
 
@@ -29,7 +32,9 @@ export default function App() {
   const reduced = usePrefersReducedMotion()
   const [path, setPath] = useState<PagePath>(() => toPagePath(window.location.pathname))
   const [isMenuOpen, setMenuOpen] = useState(false)
-  const [delay, setDelay] = useState(() => (reduced ? 0 : INTRO))
+  // the intro plays once per visitor; repeat visits open straight onto the page
+  const [playIntro] = useState(() => !reduced && !introSeenBefore())
+  const [delay, setDelay] = useState(() => (playIntro ? INTRO : reduced ? 0 : RETURN_DELAY))
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const loaderRef = useRef<HTMLDivElement>(null)
@@ -85,8 +90,9 @@ export default function App() {
   useLayoutEffect(() => {
     const loader = loaderRef.current
     if (!loader) return
-    if (reduced) {
+    if (!playIntro) {
       loader.remove()
+      markIntroDone()
       return
     }
     lockScroll(true)
@@ -124,9 +130,28 @@ export default function App() {
       .to(loader.querySelector('.loader__bar i'), { scaleX: 1, duration: INTRO - 0.5, ease: 'power2.inOut' }, 0)
       .add(() => fx.field?.pulse(1.2), INTRO - 0.5)
       .to(loader.querySelector('.loader__center'), { scale: 1.06, autoAlpha: 0, filter: 'blur(8px)', duration: 0.7, ease: 'expo.in' }, INTRO - 0.6)
+      .add(markIntroDone, INTRO - 0.35)
       .to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, INTRO - 0.35)
+    // skip: a tap, click or key press jumps to the curtain lift; the page plays in right behind it
+    const SKIP_TO = INTRO - 0.6
+    const skip = () => {
+      removeSkip()
+      if (tl.time() >= SKIP_TO) return
+      tl.seek(SKIP_TO, false)
+      setDelay(0.55)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.metaKey && !e.ctrlKey && !e.altKey) skip()
+    }
+    const removeSkip = () => {
+      loader.removeEventListener('pointerdown', skip)
+      window.removeEventListener('keydown', onKey)
+    }
+    loader.addEventListener('pointerdown', skip)
+    window.addEventListener('keydown', onKey)
     return () => {
       cancelled = true
+      removeSkip()
       tl.kill()
       pixels.forEach((p) => p.destroy())
     }
@@ -222,7 +247,6 @@ export default function App() {
         current={path}
         onNavigate={navigate}
         reduced={reduced}
-        introDelay={reduced ? 0 : INTRO + 0.4}
         menuButton={<MenuButton ref={menuButtonRef} isOpen={isMenuOpen} onOpen={openMenu} />}
       />
 
@@ -255,6 +279,7 @@ export default function App() {
           <i />
         </div>
         <p className="loader__count">000</p>
+        <p className="loader__skip">Tap or press any key to skip</p>
       </div>
 
       <Cursor enabled={!reduced} />
