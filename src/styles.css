@@ -801,6 +801,7 @@ html.has-cursor * {
   position: absolute;
   left: var(--gutter);
   bottom: 22px;
+  max-width: calc(50% - 150px);
   margin: 0;
   font-family: var(--mono);
   font-size: 12px;
@@ -810,6 +811,27 @@ html.has-cursor * {
 }
 .loader {
   cursor: pointer;
+}
+.loader__skip-touch {
+  display: none;
+}
+@media (hover: none) {
+  .loader__skip-touch {
+    display: inline;
+  }
+  .loader__skip-keys {
+    display: none;
+  }
+}
+/* phones: the hint sits centred above the progress bar instead of beside it */
+@media (max-width: 700px) {
+  .loader__skip {
+    left: 0;
+    right: 0;
+    bottom: 48px;
+    max-width: none;
+    text-align: center;
+  }
 }
 
 .wipe {
@@ -1468,8 +1490,10 @@ html.has-cursor * {
 }
 .about {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 40ch);
-  gap: clamp(32px, 6vw, 96px);
+  /* photo column, then the story right beside it */
+  grid-template-columns: 280px minmax(0, 50ch);
+  justify-content: start;
+  gap: clamp(48px, 8vw, 140px);
   align-items: start;
   padding: 0 var(--gutter) 12vh;
 }
@@ -1479,8 +1503,28 @@ html.has-cursor * {
   display: grid;
   gap: 24px;
 }
+.about__portrait {
+  margin: 0;
+  max-width: 280px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+}
+.about__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about__linkedin {
+  justify-self: start;
+  gap: 10px;
+}
 .about__roles li {
-  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1.02;
@@ -1659,6 +1703,11 @@ html.has-cursor * {
 }
 .contact__email:hover {
   background-size: 100% 2px;
+}
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
 }
 .contact__social {
   display: inline-flex;

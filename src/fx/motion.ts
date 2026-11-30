@@ -40,8 +40,20 @@ export function lockScroll(locked: boolean) {
 }
 
 /** Resolves once the web fonts are in, so split text breaks on the right lines. */
+// `document.fonts.ready` alone resolves at once if the downloads haven't started yet (common on a
+// slow phone connection), so ask for each face the effects measure explicitly. Capped at 3.5 s so a
+// font that never arrives can't hold the page hostage.
 export const fontsReady: Promise<unknown> =
-  typeof document !== 'undefined' && document.fonts ? document.fonts.ready : Promise.resolve()
+  typeof document !== 'undefined' && document.fonts
+    ? Promise.race([
+        Promise.all([
+          document.fonts.load('700 100px "Inter Variable"'),
+          document.fonts.load('italic 400 100px "Instrument Serif"'),
+          document.fonts.load('500 16px "IBM Plex Mono"'),
+        ]).then(() => document.fonts.ready),
+        new Promise((resolve) => setTimeout(resolve, 3500)),
+      ]).catch(() => undefined)
+    : Promise.resolve()
 
 /**
  * Split an element into masked lines and characters for a rise-up reveal.

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import { lockScroll } from '../fx/motion'
 import markUrl from '../assets/pac-ai-mark.svg'
-import { CONTACT_EMAIL, INSTAGRAM } from './content'
+import { CONTACT_EMAIL, INSTAGRAM, LINKEDIN } from './content'
 import { PAGES, linkHandler, type PagePath } from './routes'
 
 interface SiteMenuProps {
@@ -110,6 +110,10 @@ export function SiteMenu({ isOpen, current, onClose, onNavigate, returnFocusRef 
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
           Instagram {INSTAGRAM.handle}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <a href={LINKEDIN.url} target="_blank" rel="noopener noreferrer">
+          LinkedIn
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>

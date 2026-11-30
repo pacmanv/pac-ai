@@ -102,6 +102,7 @@ export default function App() {
     let cancelled = false
     fontsReady.then(() => {
       if (cancelled) return
+      tl.play()
       const word = loader.querySelector<HTMLElement>('.loader__word')
       const tag = loader.querySelector<HTMLElement>('.loader__tag')
       if (word) pixels.push(createPixelText(word, { stagger: 0.07 }))
@@ -110,8 +111,10 @@ export default function App() {
       pixels[0]?.reveal(0.05)
       pixels[1]?.reveal(0.55)
     })
+    // paused until the fonts are in, so the count, the bar and the type all start together
     const tl = gsap
       .timeline({
+        paused: true,
         onComplete: () => {
           pixels.forEach((p) => p.destroy())
           loader.remove()
@@ -279,7 +282,10 @@ export default function App() {
           <i />
         </div>
         <p className="loader__count">000</p>
-        <p className="loader__skip">Tap or press any key to skip</p>
+        <p className="loader__skip">
+          <span className="loader__skip-touch">Tap to skip</span>
+          <span className="loader__skip-keys">Click or press any key to skip</span>
+        </p>
       </div>
 
       <Cursor enabled={!reduced} />

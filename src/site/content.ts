@@ -10,6 +10,8 @@ export const CONTACT_EMAIL = 'pacinprogress87@gmail.com'
 
 export const INSTAGRAM = { handle: '@pacmanv', url: 'https://www.instagram.com/pacmanv/' }
 
+export const LINKEDIN = { label: 'LinkedIn', url: 'https://www.linkedin.com/in/pac-kotcharag-188425b9/' }
+
 /** shown in the footer */
 export const YEAR = new Date().getFullYear()
 

@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { usePageFx } from '../fx/usePageFx'
 import { fx } from '../fx/motion'
 import { Roll } from '../site/Chrome'
-import { CONTACT, CONTACT_EMAIL, INSTAGRAM, YEAR } from '../site/content'
+import { CONTACT, CONTACT_EMAIL, INSTAGRAM, LINKEDIN, YEAR } from '../site/content'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 
@@ -124,10 +124,16 @@ export default function Contact({ reduced, delay }: { reduced: boolean; delay: n
             {CONTACT_EMAIL.split('@')[0]}
             <wbr />@{CONTACT_EMAIL.split('@')[1]}
           </a>
-          <a className="contact__social" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" data-cursor="Follow">
-            Instagram {INSTAGRAM.handle} <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          <div className="contact__socials">
+            <a className="contact__social" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" data-cursor="Follow">
+              Instagram {INSTAGRAM.handle} <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="contact__social" href={LINKEDIN.url} target="_blank" rel="noopener noreferrer" data-cursor="Connect">
+              LinkedIn <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </section>
 
