@@ -3,7 +3,7 @@ import { fontsReady, fx } from '../fx/motion'
 import { createPixelText, type PixelText } from '../fx/pixelText'
 import { whenIntroDone } from '../fx/intro'
 import markUrl from '../assets/pac-ai-mark.svg'
-import { CONTACT_EMAIL, CTA, INSTAGRAM, YEAR } from './content'
+import { CONTACT_EMAIL, CTA, INSTAGRAM, LINKEDIN, YEAR } from './content'
 import { PAGES, linkHandler, type PagePath } from './routes'
 
 type Navigate = (to: PagePath) => void
@@ -194,6 +194,10 @@ export function Finale({ onNavigate }: { onNavigate: Navigate }) {
           ))}
           <a className="ftr__social" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
             <Roll>{`Instagram ${INSTAGRAM.handle}`}</Roll>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a className="ftr__social" href={LINKEDIN.url} target="_blank" rel="noopener noreferrer">
+            <Roll>LinkedIn</Roll>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a className="ftr__social" href={`mailto:${CONTACT_EMAIL}`}>
