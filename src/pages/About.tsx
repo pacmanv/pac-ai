@@ -44,14 +44,6 @@ export default function About({ onNavigate, reduced, delay }: { onNavigate: (to:
             Connect on LinkedIn
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <p className="eyebrow" aria-hidden="true">
-            <span className="eyebrow__dot" /> My story
-          </p>
-          <ul className="about__roles" aria-hidden="true">
-            {ABOUT.roles.map((role) => (
-              <li key={role}>{role}</li>
-            ))}
-          </ul>
         </aside>
         <div className="about__body">
           {ABOUT.body.map((para) => (
@@ -59,6 +51,16 @@ export default function About({ onNavigate, reduced, delay }: { onNavigate: (to:
               {rich(para)}
             </p>
           ))}
+        </div>
+        <div className="about__rolescol" aria-hidden="true">
+          <p className="eyebrow">
+            <span className="eyebrow__dot" /> My story
+          </p>
+          <ul className="about__roles">
+            {ABOUT.roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
