@@ -15,6 +15,7 @@ between pages finish it off.
 | `/portfolio` | Work: one large row per project, with clip-path reveals and pointer tilt |
 | `/about` | Studio bio, principles and toolkit (draft copy) |
 | `/contact` | A form that opens a pre-filled email, plus the address (draft copy) |
+| `/boutique/` | Boutique Storefront, a concept fashion store with a 3D handbag |
 | `/kaiju-stomp/` | Kaiju Stomp showcase with the playable 8-bit game (keyboard) |
 
 ## Stack
@@ -41,12 +42,13 @@ npm run preview   # serve the production build
 - `src/App.tsx` — routing, intro loader, page wipe, backdrop and cursor
 - `src/fx/` — shader field, cursor, smooth scroll, magnetic/tilt effects and the shared reveal hook
 - `src/styles.css` — all styles (colour tokens at the top)
+- `public/boutique/` — the Boutique Storefront concept site, served as-is
 - `public/kaiju-stomp/` — the Kaiju Stomp showcase and game, served as-is
 
 ## Deploy
 
 Hosted on Vercel. `vercel.json` sends every path to the app (so `/about` etc. work on reload) and redirects
-`/kaiju-stomp` to `/kaiju-stomp/`.
+`/kaiju-stomp` to `/kaiju-stomp/` and `/boutique` to `/boutique/`.
 
 ```sh
 npx vercel deploy --prod
