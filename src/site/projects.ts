@@ -1,3 +1,4 @@
+import boutiqueStorefront from '../assets/projects/boutique-storefront.webp'
 import dadsStoryLab from '../assets/projects/dads-story-lab.webp'
 import feelingWheel from '../assets/projects/feeling-wheel-for-men.webp'
 import kaijuStomp from '../assets/projects/kaiju-stomp.webp'
@@ -20,6 +21,8 @@ export interface Project {
   url?: string
   /** a page on this site (same tab) rather than an external site (new tab) */
   internal?: boolean
+  /** word shown on the custom cursor over the picture; defaults to "Visit" */
+  cursor?: string
   /** button text; defaults to "Visit <host>" */
   linkLabel?: string
   /** a short note shown beside (or instead of) the link */
@@ -61,6 +64,24 @@ export const PROJECTS: readonly Project[] = [
     url: 'https://www.feelingwheelformen.com',
   },
   {
+    id: 'boutique-storefront',
+    title: 'Boutique Storefront',
+    kind: 'Website · Retail concept',
+    short: 'A concept fashion store with a 3D handbag you can turn and a lookbook that moves as you scroll.',
+    summary:
+      "A concept site for a women's fashion boutique that feels more like a window display than a catalog. It opens on a leather handbag modeled in code, which you can drag to turn. Scroll and the room warms to ivory, the bag gives way to a campaign portrait, and the page moves on to a draggable 3D collection and a sideways lookbook.",
+    tags: ['Three.js', 'GSAP ScrollTrigger', 'Responsive'],
+    image: boutiqueStorefront,
+    imageAlt:
+      'Boutique Storefront: a tan 3D handbag beside the words Good clothes, worn often, with the draggable collection below and the phone version in front.',
+    width: 2000,
+    height: 1250,
+    url: '/boutique/',
+    internal: true,
+    linkLabel: 'Open the store',
+    note: 'Concept store, nothing is for sale',
+  },
+  {
     id: 'kaiju-stomp',
     title: 'Kaiju Stomp',
     kind: 'Game · HTML5 Canvas',
@@ -74,6 +95,7 @@ export const PROJECTS: readonly Project[] = [
     height: 395,
     url: '/kaiju-stomp/',
     internal: true,
+    cursor: 'Play',
     linkLabel: 'Play in browser',
     note: 'Keyboard required',
     pixelated: true,

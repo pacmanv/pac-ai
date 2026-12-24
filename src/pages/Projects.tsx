@@ -79,7 +79,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           {String(index + 1).padStart(2, '0')}
         </span>
         <div className="prow__tilt" data-tilt="5">
-          <div className="prow__media" data-cursor={project.internal ? 'Play' : 'Visit'}>
+          <div className="prow__media" data-cursor={project.cursor ?? 'Visit'}>
             <img
               className={`prow__img${project.pixelated ? ' is-pixel' : ''}`}
               src={project.image}

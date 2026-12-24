@@ -312,7 +312,7 @@ function WorkCard({ project, index }: { project: Project; index: number }) {
         href={project.url}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
-        data-cursor={project.internal ? 'Play' : 'Visit'}
+        data-cursor={project.cursor ?? 'Visit'}
       >
         <div className="wcard__media">
           <img

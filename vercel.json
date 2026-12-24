@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/kaiju-stomp", "destination": "/kaiju-stomp/", "permanent": true }],
+  "redirects": [
+    { "source": "/kaiju-stomp", "destination": "/kaiju-stomp/", "permanent": true },
+    { "source": "/boutique", "destination": "/boutique/", "permanent": true }
+  ],
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }
