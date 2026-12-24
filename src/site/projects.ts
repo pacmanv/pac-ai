@@ -1,6 +1,7 @@
 import dadsStoryLab from '../assets/projects/dads-story-lab.webp'
 import feelingWheel from '../assets/projects/feeling-wheel-for-men.webp'
 import kaijuStomp from '../assets/projects/kaiju-stomp.webp'
+import pacAmp from '../assets/projects/pacamp.webp'
 import roastMyBmw from '../assets/projects/roast-my-bmw.webp'
 
 export interface Project {
@@ -92,5 +93,21 @@ export const PROJECTS: readonly Project[] = [
     width: 2000,
     height: 1250,
     url: 'https://roast-my-bmw.vercel.app',
+  },
+  {
+    id: 'pacamp',
+    title: 'PacAmp',
+    kind: 'Web app · Music player',
+    short: 'A desktop classic rebuilt for the browser, with two skins and trippy visuals.',
+    summary:
+      'Remember picking a skin before picking a song? PacAmp brings the Winamp-era desktop player back in the browser: chunky buttons, a glowing track display and a one-click switch between green and amber skins. It connects to Spotify Premium, runs a hundred MilkDrop presets and five AVS-style visualizers, and comes with three demo tunes synthesized in code. It can also float on a Windows desktop as a small borderless window.',
+    tags: ['Web Audio', 'Spotify SDK', 'MilkDrop visuals'],
+    image: pacAmp,
+    imageAlt:
+      'PacAmp: a retro music player in its green and amber skins, with an equalizer, a playlist and a visualizer window full of swirling purple shapes.',
+    width: 2000,
+    height: 1250,
+    url: 'https://pacamp.vercel.app',
+    note: 'Demo tunes play without a login',
   },
 ]

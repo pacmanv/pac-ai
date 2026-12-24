@@ -54,7 +54,7 @@ export default function Projects({ onNavigate, reduced, delay }: { onNavigate: (
           </span>
         </h1>
         <p className="phead__lead" data-reveal>
-          AI apps, interactive tools and a game. Each one started as a rough idea and ended up live on the web.
+          AI apps, interactive tools, a music player and a game. Each one started as a rough idea and ended up live on the web.
         </p>
       </header>
 
