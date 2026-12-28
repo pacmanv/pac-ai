@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T19:39:06+00:00",
+  "title": "Design System: Pac AI",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Lime",
+        "canonical": "#c8ff3d",
+        "tonalRamp": [
+          "oklch(15% 0.075 125)",
+          "oklch(26% 0.144 125)",
+          "oklch(38% 0.189 125)",
+          "oklch(49% 0.212 125)",
+          "oklch(61% 0.212 125)",
+          "oklch(72% 0.189 125)",
+          "oklch(84% 0.144 125)",
+          "oklch(95% 0.075 125)"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Lime Hover",
+        "canonical": "#dcff80",
+        "tonalRamp": [
+          "oklch(15% 0.064 123)",
+          "oklch(26% 0.122 123)",
+          "oklch(38% 0.161 123)",
+          "oklch(49% 0.181 123)",
+          "oklch(61% 0.181 123)",
+          "oklch(72% 0.161 123)",
+          "oklch(84% 0.122 123)",
+          "oklch(95% 0.064 123)"
+        ]
+      },
+      "lime-ink": {
+        "role": "primary",
+        "displayName": "Lime Ink",
+        "canonical": "#0a0d02",
+        "tonalRamp": [
+          "oklch(15% 0.010 119)",
+          "oklch(26% 0.018 119)",
+          "oklch(38% 0.024 119)",
+          "oklch(49% 0.027 119)",
+          "oklch(61% 0.027 119)",
+          "oklch(72% 0.024 119)",
+          "oklch(84% 0.018 119)",
+          "oklch(95% 0.010 119)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "canonical": "#050608",
+        "tonalRamp": [
+          "oklch(15% 0.002 262)",
+          "oklch(26% 0.004 262)",
+          "oklch(38% 0.005 262)",
+          "oklch(49% 0.006 262)",
+          "oklch(61% 0.006 262)",
+          "oklch(72% 0.005 262)",
+          "oklch(84% 0.004 262)",
+          "oklch(95% 0.002 262)"
+        ]
+      },
+      "background-raised": {
+        "role": "neutral",
+        "displayName": "Raised Background",
+        "canonical": "#101318",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(26% 0.008 265)",
+          "oklch(38% 0.008 265)",
+          "oklch(49% 0.008 265)",
+          "oklch(61% 0.008 265)",
+          "oklch(72% 0.008 265)",
+          "oklch(84% 0.008 265)",
+          "oklch(95% 0.008 265)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#eeede8",
+        "tonalRamp": [
+          "oklch(15% 0.002 97)",
+          "oklch(26% 0.005 97)",
+          "oklch(38% 0.006 97)",
+          "oklch(49% 0.007 97)",
+          "oklch(61% 0.007 97)",
+          "oklch(72% 0.006 97)",
+          "oklch(84% 0.005 97)",
+          "oklch(95% 0.002 97)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#b3b5ba",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(26% 0.008 265)",
+          "oklch(38% 0.008 265)",
+          "oklch(49% 0.008 265)",
+          "oklch(61% 0.008 265)",
+          "oklch(72% 0.008 265)",
+          "oklch(84% 0.008 265)",
+          "oklch(95% 0.008 265)"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink",
+        "canonical": "#8b8e95",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(26% 0.008 265)",
+          "oklch(38% 0.008 265)",
+          "oklch(49% 0.008 265)",
+          "oklch(61% 0.008 265)",
+          "oklch(72% 0.008 265)",
+          "oklch(84% 0.008 265)",
+          "oklch(95% 0.008 265)"
+        ]
+      },
+      "lime-ink-hover": {
+        "role": "primary",
+        "displayName": "Lime Ink Hover",
+        "canonical": "#232a10",
+        "tonalRamp": [
+          "oklch(15% 0.045 121)",
+          "oklch(26% 0.045 121)",
+          "oklch(38% 0.045 121)",
+          "oklch(49% 0.045 121)",
+          "oklch(61% 0.045 121)",
+          "oklch(72% 0.045 121)",
+          "oklch(84% 0.045 121)",
+          "oklch(95% 0.045 121)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "canonical": "#ff8f8f",
+        "tonalRamp": [
+          "oklch(15% 0.13 22)",
+          "oklch(26% 0.13 22)",
+          "oklch(38% 0.13 22)",
+          "oklch(49% 0.13 22)",
+          "oklch(61% 0.13 22)",
+          "oklch(72% 0.13 22)",
+          "oklch(84% 0.13 22)",
+          "oklch(95% 0.13 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headlines and the closing call to action."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names and process steps."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, buttons and fields."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Notes and copyright."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The header and the closing button label."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(0.77, 0, 0.18, 1)",
+        "purpose": "The full-screen menu."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "899px"
+      },
+      {
+        "name": "phone",
+        "value": "699px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "description": "The main call to action.",
+      "html": "<button class=\"ds-main\">Start a project</button>",
+      "css": ".ds-main{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:4px;font-weight:650;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s;font-family:'Archivo Variable',Archivo,system-ui,sans-serif;min-height:60px;padding:0 28px;font-size:1.25rem;background:#c8ff3d;color:#0a0d02}.ds-main:hover{background:#dcff80}.ds-main:focus-visible{outline:2px solid #c8ff3d;outline-offset:4px}",
+      "refersTo": "button-main"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "description": "The button on the lime closing section.",
+      "html": "<button class=\"ds-dark\">Start a project</button>",
+      "css": ".ds-dark{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:4px;font-weight:650;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s;font-family:'Archivo Variable',Archivo,system-ui,sans-serif;min-height:60px;padding:0 28px;font-size:1.25rem;background:#0a0d02;color:#eeede8}.ds-dark:hover{background:#232a10}.ds-dark:focus-visible{outline:2px solid #c8ff3d;outline-offset:4px}",
+      "refersTo": "button-dark"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "description": "Links out to projects and LinkedIn.",
+      "html": "<button class=\"ds-ghost\">Open the store</button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:4px;font-weight:650;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s;font-family:'Archivo Variable',Archivo,system-ui,sans-serif;min-height:48px;padding:0 20px;font-size:1.0625rem;background:none;color:#eeede8;border-color:rgb(255 255 255/.4)}.ds-ghost:hover{border-color:#eeede8;background:#101318}.ds-ghost:focus-visible{outline:2px solid #c8ff3d;outline-offset:4px}",
+      "refersTo": "button-ghost"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Contact form field.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input></label>",
+      "css": ".ds-field{display:grid;gap:8px;color:#eeede8;font-family:'Archivo Variable',Archivo,system-ui,sans-serif}.ds-field span{font-weight:600}.ds-field input{padding:14px 16px;border:1px solid rgb(255 255 255/.4);border-radius:4px;background:#101318;color:#eeede8;font:inherit}.ds-field input:focus{outline:2px solid #c8ff3d;border-color:#c8ff3d}",
+      "refersTo": "field"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Header link, shown as the current page.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Projects</a>",
+      "css": ".ds-nav{color:#eeede8;font-family:'Archivo Variable',Archivo,system-ui,sans-serif;text-decoration:underline 2px #c8ff3d;text-underline-offset:8px}.ds-nav:focus-visible{outline:2px solid #c8ff3d;outline-offset:4px}"
+    },
+    {
+      "name": "Project Item",
+      "kind": "card",
+      "description": "A home page project: cover, name and one line.",
+      "html": "<a class=\"ds-item\" href=\"#\"><div></div><h3>Kaiju Stomp</h3><p>An 8-bit arcade rampage.</p></a>",
+      "css": ".ds-item{display:block;max-width:420px;color:#eeede8;text-decoration:none;font-family:'Archivo Variable',Archivo,system-ui,sans-serif}.ds-item div{aspect-ratio:16/10;border-radius:4px;background:#101318;outline:2px solid transparent;outline-offset:5px;transition:outline-color .2s}.ds-item:hover div{outline-color:#c8ff3d}.ds-item h3{margin:20px 0 0;font-size:1.6rem;font-weight:750;font-stretch:125%;letter-spacing:-.03em}.ds-item p{margin:8px 0 0;color:#b3b5ba}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Late-Night Garage",
+    "overview": "A dark room with finished machines in it. The project covers are the loudest thing on every page and supply nearly all the color. Around them sits one wide, heavy typeface, plain sentences and a single lime.\n\nThe site's own signature is the pixel block: headlines resolve out of blocks, page names do the same during page changes, and the backdrop is a field of the same blocks. Nothing else animates for show.",
+    "keyCharacteristics": [
+      "Dark only; there is no light theme.",
+      "The work appears in the first screen, straight after the headline.",
+      "One type family, with wide heavy headings and normal-width text.",
+      "One lime accent, used on main buttons and as the full closing section.",
+      "Small 4px corners, solid fills, no glow, blur or drop shadow."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Lime is the only interface accent. Violet and teal belong to the logo files.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Label Rule",
+        "body": "Sentence case everywhere. No small capitals above headings, no numbered sections and no monospace.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do let project covers carry the color.",
+      "Do say what a thing is or does in plain words.",
+      "Do keep the visible 2px focus outline on controls.",
+      "Do give every animated element a still version for reduced motion.",
+      "Do build new effects from the pixel block, or leave them out."
+    ],
+    "donts": [
+      "Don't add glows, blurred glass, gradients or pulsing dots.",
+      "Don't switch typeface or color for one word of a headline.",
+      "Don't put small labels or numbers above headings.",
+      "Don't take over scrolling or replace the mouse cursor.",
+      "Don't hide content behind animation or WebGL."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d3a2e990cdb3ff89bedc08cab6014975b43c25cfff696db3ed117b6ec5968285"
+  }
+}

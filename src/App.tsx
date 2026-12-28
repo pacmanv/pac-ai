@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { Analytics } from '@vercel/analytics/react'
-import { Cursor } from './fx/Cursor'
 import { ShaderField } from './fx/ShaderField'
-import { fontsReady, fx, lockScroll, scrollToTop, startSmoothScroll } from './fx/motion'
+import { fontsReady, fx, lockScroll, scrollToTop } from './fx/motion'
 import { createPixelText, type PixelText } from './fx/pixelText'
 import { introSeenBefore, markIntroDone } from './fx/intro'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import About from './pages/About'
 import Contact from './pages/Contact'
-import { Header, MenuButton, NAVIGATE_EVENT, ScrollProgress } from './site/Chrome'
+import { Header, MenuButton, NAVIGATE_EVENT } from './site/Chrome'
 import { SiteMenu } from './site/SiteMenu'
 import { titleFor, toPagePath, type PagePath } from './site/routes'
 import { usePrefersReducedMotion } from './lib/useReducedMotion'
@@ -26,7 +25,7 @@ const LABELS: Record<PagePath, string> = { '/': 'Home', '/portfolio': 'Projects'
 
 /**
  * The site shell: a tiny history router over four pages, the WebGL backdrop,
- * smooth scrolling, the custom cursor, the intro loader and the wipe between pages.
+ * the intro loader and the wipe between pages.
  */
 export default function App() {
   const reduced = usePrefersReducedMotion()
@@ -79,14 +78,7 @@ export default function App() {
     }
   }, [reduced])
 
-  // smooth scrolling (skipped for reduced motion)
-  useEffect(() => {
-    if (reduced) return
-    return startSmoothScroll()
-  }, [reduced])
-
-  // intro loader: the share-image composition (wordmark, tagline, glows) resolves out of
-  // pixels while the count runs to 100, then the curtain lifts
+  // intro loader: the wordmark and tagline resolve out of pixels, then the curtain lifts
   useLayoutEffect(() => {
     const loader = loaderRef.current
     if (!loader) return
@@ -96,8 +88,6 @@ export default function App() {
       return
     }
     lockScroll(true)
-    const count = loader.querySelector('.loader__count')
-    const n = { v: 0 }
     const pixels: PixelText[] = []
     let cancelled = false
     fontsReady.then(() => {
@@ -111,7 +101,7 @@ export default function App() {
       pixels[0]?.reveal(0.05)
       pixels[1]?.reveal(0.55)
     })
-    // paused until the fonts are in, so the count, the bar and the type all start together
+    // paused until the fonts are in, so the timing and the type start together
     const tl = gsap
       .timeline({
         paused: true,
@@ -121,18 +111,8 @@ export default function App() {
           lockScroll(false)
         },
       })
-      .from(loader.querySelectorAll('.loader__glow'), { autoAlpha: 0, scale: 0.6, duration: 1.4, ease: 'expo.out', stagger: 0.12 }, 0)
-      .to(n, {
-        v: 100,
-        duration: INTRO - 0.5,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          if (count) count.textContent = String(Math.round(n.v)).padStart(3, '0')
-        },
-      }, 0)
-      .to(loader.querySelector('.loader__bar i'), { scaleX: 1, duration: INTRO - 0.5, ease: 'power2.inOut' }, 0)
       .add(() => fx.field?.pulse(1.2), INTRO - 0.5)
-      .to(loader.querySelector('.loader__center'), { scale: 1.06, autoAlpha: 0, filter: 'blur(8px)', duration: 0.7, ease: 'expo.in' }, INTRO - 0.6)
+      .to(loader.querySelector('.loader__center'), { autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, INTRO - 0.6)
       .add(markIntroDone, INTRO - 0.35)
       .to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, INTRO - 0.35)
     // skip: a tap, click or key press jumps to the curtain lift; the page plays in right behind it
@@ -156,6 +136,7 @@ export default function App() {
       cancelled = true
       removeSkip()
       tl.kill()
+      lockScroll(false)
       pixels.forEach((p) => p.destroy())
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -241,11 +222,9 @@ export default function App() {
   return (
     <>
       <canvas ref={canvasRef} className="backdrop" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <ScrollProgress />
       <Header
         current={path}
         onNavigate={navigate}
@@ -253,7 +232,7 @@ export default function App() {
         menuButton={<MenuButton ref={menuButtonRef} isOpen={isMenuOpen} onOpen={openMenu} />}
       />
 
-      {path === '/' && <Home key="/" onNavigate={navigate} reduced={reduced} introDelay={delay} />}
+      {path === '/' && <Home key="/" onNavigate={navigate} reduced={reduced} delay={delay} />}
       {path === '/portfolio' && <Projects key="/portfolio" onNavigate={navigate} {...pageProps} />}
       {path === '/about' && <About key="/about" onNavigate={navigate} {...pageProps} />}
       {path === '/contact' && <Contact key="/contact" {...pageProps} />}
@@ -265,9 +244,6 @@ export default function App() {
       </div>
 
       <div ref={loaderRef} className="loader" aria-hidden="true">
-        <i className="loader__glow loader__glow--violet" />
-        <i className="loader__glow loader__glow--lime" />
-        <i className="loader__glow loader__glow--teal" />
         <div className="loader__center">
           <p className="loader__brand">
             <span className="loader__word">
@@ -278,17 +254,11 @@ export default function App() {
             Imagine more. <b>Build smarter.</b>
           </p>
         </div>
-        <div className="loader__bar">
-          <i />
-        </div>
-        <p className="loader__count">000</p>
         <p className="loader__skip">
           <span className="loader__skip-touch">Tap to skip</span>
           <span className="loader__skip-keys">Click or press any key to skip</span>
         </p>
       </div>
-
-      <Cursor enabled={!reduced} />
 
       {/* Vercel Web Analytics: one page view per page, reported on every in-site navigation */}
       <Analytics route={path} path={path} />

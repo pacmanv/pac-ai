@@ -1,7 +1,7 @@
 # Pac AI logo
 
 A frosted-glass tile holding a bold **P** with a lime AI spark in its bowl, plus the
-"Pac **AI**" wordmark (Inter Bold + Instrument Serif Italic, the site's typefaces, converted
+"Pac **AI**" wordmark (Inter Bold + Instrument Serif Italic, converted
 to outlines so no fonts are needed).
 
 | File | Use |

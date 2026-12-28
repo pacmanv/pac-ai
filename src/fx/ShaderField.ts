@@ -1,8 +1,8 @@
 /**
- * A fullscreen WebGL "ink field": domain-warped noise in deep blue and violet,
- * with lime filaments, a swirl that follows the pointer, film grain and a
- * vignette. One triangle, one fragment shader, rendered at reduced resolution
- * (the field is soft, so nobody can tell) to stay cheap on laptops and phones.
+ * A fullscreen WebGL "pixel field": slow noise drawn as chunky blocks, one
+ * canvas pixel per block, in two near-black greys. Blocks close to the pointer
+ * light up lime. It is the same pixel language as the headlines (pixelText.ts).
+ * One triangle, one fragment shader, a few thousand fragments per frame.
  */
 
 const VERT = /* glsl */ `
@@ -39,43 +39,30 @@ float fbm(vec2 p) {
 }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  vec2 m = (uMouse - 0.5 * uRes) / uRes.y;
-  float t = uTime * 0.045;
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 p = cell / uRes.y;
+  vec2 m = uMouse / uRes.y;
+  float t = uTime * 0.05;
 
-  p.y += uScroll * 0.18;
-  m.y += uScroll * 0.18;
+  float f = fbm(p * 2.2 + vec2(t, uScroll * 0.35 - t * 0.6));
+  // every block gets its own threshold, so the edges between tones break up into pixels
+  float grit = hash(cell) - 0.5;
+  float level = f + grit * 0.22;
 
-  vec2 q = vec2(fbm(p * 1.3 + vec2(0.0, t)), fbm(p * 1.3 + vec2(5.2, 1.3) - t));
+  vec3 col = vec3(0.020, 0.024, 0.031);
+  col = mix(col, vec3(0.043, 0.049, 0.060), step(0.52, level));
+  col = mix(col, vec3(0.066, 0.074, 0.089), step(0.66, level));
+
   float d = length(p - m);
-  float pull = exp(-d * 2.6) * (0.55 + uEnergy * 0.8);
-  vec2 r = vec2(fbm(p * 1.5 + 3.2 * q + vec2(1.7, 9.2) + t * 1.4),
-                fbm(p * 1.5 + 3.2 * q + vec2(8.3, 2.8) - t * 1.1));
-  // swirl the field around the pointer
-  vec2 dir = p - m;
-  r += vec2(-dir.y, dir.x) * pull * 0.9;
+  float near = exp(-d * 9.0) * (0.55 + uEnergy) + uEnergy * 0.10;
+  col = mix(col, vec3(0.78, 1.0, 0.24), step(0.93, hash(cell + 7.0) + near * 0.3) * min(near, 0.32));
 
-  float f = fbm(p * 1.15 + 2.6 * r);
-
-  vec3 col = vec3(0.012, 0.013, 0.02);
-  col = mix(col, vec3(0.05, 0.12, 0.21), smoothstep(0.2, 0.8, f));
-  col = mix(col, vec3(0.26, 0.13, 0.55), smoothstep(0.5, 1.1, length(q)) * 0.7);
-  col = mix(col, vec3(0.02, 0.2, 0.22), smoothstep(0.6, 1.0, r.y) * 0.45);
-  float fil = pow(smoothstep(0.3, 0.78, r.x * f * 1.3), 2.6);
-  col += vec3(0.78, 1.0, 0.24) * fil * (0.6 + uEnergy * 0.6);
-  col += vec3(0.78, 1.0, 0.24) * exp(-d * 4.0) * (0.1 + uEnergy * 0.16) * (0.5 + f);
-
-  vec2 v = uv - 0.5;
-  col *= 1.0 - dot(v, v) * 0.9;
-  col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.03;
-
-  gl_FragColor = vec4(max(col, 0.0), 1.0);
+  gl_FragColor = vec4(col, 1.0);
 }
 `
 
-/** canvas pixels per CSS pixel; the field is soft, so it can be rendered small */
-const RENDER_SCALE = 0.55
+/** canvas pixels per CSS pixel: one block is 10 CSS pixels, scaled up crisp by the browser */
+const RENDER_SCALE = 1 / 10
 
 export class ShaderField {
   private gl: WebGLRenderingContext
@@ -84,7 +71,8 @@ export class ShaderField {
   private uniforms: Record<string, WebGLUniformLocation | null> = {}
   private raf = 0
   private start = performance.now()
-  private mouse = { x: 0.5, y: 0.6, tx: 0.5, ty: 0.6 }
+  /** starts far off the canvas, so nothing lights up until a pointer moves */
+  private mouse = { x: -9, y: -9, tx: -9, ty: -9 }
   private energy = 0
   private scroll = 0
   private running = false
@@ -112,7 +100,7 @@ export class ShaderField {
     document.addEventListener('visibilitychange', this.onVisibility)
   }
 
-  /** Returns null when WebGL is unavailable; the CSS gradient behind the canvas then shows instead. */
+  /** Returns null when WebGL is unavailable; the plain background behind the canvas then shows instead. */
   static create(canvas: HTMLCanvasElement, animate: boolean): ShaderField | null {
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' })
     if (!gl || gl.isContextLost()) return null
@@ -155,6 +143,10 @@ export class ShaderField {
   pointer(x: number, y: number) {
     this.mouse.tx = x / window.innerWidth
     this.mouse.ty = 1 - y / window.innerHeight
+    if (this.mouse.x < -1) {
+      this.mouse.x = this.mouse.tx
+      this.mouse.y = this.mouse.ty
+    }
   }
 
   setScroll(viewports: number) {

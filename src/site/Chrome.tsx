@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
-import { fontsReady, fx } from '../fx/motion'
+import { fontsReady, scrollToTop } from '../fx/motion'
 import { createPixelText, type PixelText } from '../fx/pixelText'
 import { whenIntroDone } from '../fx/intro'
 import markUrl from '../assets/pac-ai-mark.svg'
@@ -23,23 +23,12 @@ export function NavLink({
   onNavigate: Navigate
   className?: string
   children: ReactNode
-  'data-magnetic'?: string
-  'data-cursor'?: string
   'aria-current'?: 'page'
 }) {
   return (
     <a href={to} className={className} onClick={linkHandler(to, onNavigate)} {...rest}>
       {children}
     </a>
-  )
-}
-
-/** Text that rolls up to a copy of itself on hover. */
-export function Roll({ children }: { children: string }) {
-  return (
-    <span className="roll" data-text={children}>
-      <span>{children}</span>
-    </span>
   )
 }
 
@@ -107,7 +96,7 @@ export function Header({
 
   return (
     <header className="hdr" data-hidden={hidden || undefined} data-solid={solid || undefined}>
-      <NavLink to="/" onNavigate={onNavigate} className="hdr__brand" data-magnetic="0.25" aria-current={current === '/' ? 'page' : undefined}>
+      <NavLink to="/" onNavigate={onNavigate} className="hdr__brand" aria-current={current === '/' ? 'page' : undefined}>
         <img className="hdr__mark" src={markUrl} alt="" width="36" height="36" />
         <span ref={nameRef} className="hdr__name">
           Pac AI
@@ -122,15 +111,12 @@ export function Header({
             className="hdr__link"
             aria-current={current === p.path ? 'page' : undefined}
           >
-            <Roll>{p.title}</Roll>
+            {p.title}
           </NavLink>
         ))}
       </nav>
-      <NavLink to="/contact" onNavigate={onNavigate} className="btn btn--small btn--cta hdr__cta" data-magnetic="0.3">
-        <Roll>Start a project</Roll>
-        <span className="btn__arrow" aria-hidden="true">
-          →
-        </span>
+      <NavLink to="/contact" onNavigate={onNavigate} className="btn btn--small btn--accent hdr__cta">
+        Start a project
       </NavLink>
       {menuButton}
     </header>
@@ -155,87 +141,63 @@ export function MenuButton({ ref, isOpen, onOpen }: { ref?: Ref<HTMLButtonElemen
   )
 }
 
-/** Big closing call to action plus the footer; shared by every page. */
+/** Arrow for links that open another site. */
+export function ArrowOut() {
+  return (
+    <svg className="arrow-out" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M3 11 11 3M4.5 3H11v6.5" />
+    </svg>
+  )
+}
+
+/** Closing call to action plus the footer; shared by every page. */
 export function Finale({ onNavigate }: { onNavigate: Navigate }) {
   return (
     <>
       <section className="finale" aria-labelledby="finale-title">
-        <p className="eyebrow" data-reveal>
-          <span className="eyebrow__dot" /> Next step
-        </p>
         <h2 id="finale-title" className="finale__title">
           <span className="finale__line" data-pixel>
             {CTA.lines[0]}
           </span>
-          <span className="finale__line finale__line--accent" data-pixel>
+          <span className="finale__line" data-pixel>
             {CTA.lines[1]}
           </span>
         </h2>
-        <div data-reveal>
-          <NavLink to="/contact" onNavigate={onNavigate} className="orb" data-magnetic="0.45" data-cursor="Yo Pac" data-cursor-tone="dark">
-            <span className="orb__text">{CTA.button}</span>
-            <span className="orb__arrow" aria-hidden="true">
-              →
-            </span>
-          </NavLink>
-        </div>
+        {/* the label rolls over to a hello on hover */}
+        <NavLink to="/contact" onNavigate={onNavigate} className="btn btn--dark btn--large">
+          <span className="roll" data-text={CTA.hover}>
+            <span>{CTA.button}</span>
+          </span>
+        </NavLink>
       </section>
 
       <footer className="ftr">
-        <p className="ftr__brand">Pac AI</p>
         <nav className="ftr__nav" aria-label="Footer">
           <NavLink to="/" onNavigate={onNavigate}>
-            <Roll>Home</Roll>
+            Home
           </NavLink>
           {PAGES.map((p) => (
             <NavLink key={p.path} to={p.path} onNavigate={onNavigate}>
-              <Roll>{p.title}</Roll>
+              {p.title}
             </NavLink>
           ))}
-          <a className="ftr__social" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
-            <Roll>{`Instagram ${INSTAGRAM.handle}`}</Roll>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a className="ftr__social" href={LINKEDIN.url} target="_blank" rel="noopener noreferrer">
-            <Roll>LinkedIn</Roll>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a className="ftr__social" href={`mailto:${CONTACT_EMAIL}`}>
-            <Roll>{CONTACT_EMAIL}</Roll>
-          </a>
         </nav>
-        <p className="ftr__meta">© {YEAR} Pac AI. Imagine more, build smarter.</p>
-        <button type="button" className="ftr__top" onClick={() => (fx.lenis ? fx.lenis.scrollTo(0) : window.scrollTo({ top: 0 }))}>
-          <Roll>Back to top ↑</Roll>
+        <div className="ftr__nav">
+          <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
+            {`Instagram ${INSTAGRAM.handle}`}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={LINKEDIN.url} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
+        <p className="ftr__meta">© {YEAR} Pac AI</p>
+        <button type="button" className="ftr__top" onClick={() => scrollToTop(false)}>
+          Back to top
         </button>
       </footer>
     </>
   )
-}
-
-/** Thin progress bar along the top edge. */
-export function ScrollProgress() {
-  const barRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const bar = barRef.current
-    if (!bar) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
-  return <div ref={barRef} className="progress" aria-hidden="true" />
 }

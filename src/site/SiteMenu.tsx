@@ -89,7 +89,6 @@ export function SiteMenu({ isOpen, current, onClose, onNavigate, returnFocusRef 
                 aria-current={current === item.path ? 'page' : undefined}
                 onClick={linkHandler(item.path, onNavigate)}
               >
-                <span className="menu__num">{String(i).padStart(2, '0')}</span>
                 <span className="menu__mask">
                   <span className="menu__label">{item.title}</span>
                 </span>
@@ -99,11 +98,8 @@ export function SiteMenu({ isOpen, current, onClose, onNavigate, returnFocusRef 
         </ol>
       </nav>
 
-      <a className="btn btn--cta btn--large menu__cta" href="/contact" onClick={linkHandler('/contact', onNavigate)}>
+      <a className="btn btn--accent btn--large menu__cta" href="/contact" onClick={linkHandler('/contact', onNavigate)}>
         Start a project
-        <span className="btn__arrow" aria-hidden="true">
-          →
-        </span>
       </a>
 
       <div className="menu__foot">
