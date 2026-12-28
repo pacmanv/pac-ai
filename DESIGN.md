@@ -61,9 +61,9 @@ material, content sits on hard edges, and parts slide into place.
 ## Layout
 
 - Twelve columns, `--edge` margins, `--gap` gutters, `--section` between sections. All spacing is a multiple of `--u` (8px).
-- Compositions are lopsided on purpose. Images run to a screen edge, and text slabs in the ground colour bite into an image corner.
-- Two project features in a row never share a layout, and one stands on steel.
-- Screenshots are framed at their own proportions (`frameRatio`), so interface text is never sliced.
+- The hero, the approach beams and the portrait sections are lopsided on purpose. The work is not: it stays calm so the projects stand out.
+- Every large project picture is the same size: 4:3, half the content width, never wider than 44rem. The rows below the features use one smaller 4:3 thumbnail. Sides alternate; sizes never do (Pac, 2026-12-28).
+- Screenshots are prepared at 4:3 (1600x1200 plus an 800 version) and shown whole. Text and slabs never cover them.
 
 ## Elevation & Depth
 
@@ -79,7 +79,7 @@ material, content sits on hard edges, and parts slide into place.
 
 - **Button:** a rectangle with a label left and an arrow right. On hover a new fill slides across like a shutter.
 - **Link:** underlined. The line withdraws to the right on hover.
-- **Feature:** screenshot plus a slab holding title, problem, description and destination. The whole block is one link.
+- **Feature:** screenshot beside its title, problem, description and destination. The whole block is one link.
 - **Index row:** a service. The lime key slides in and pushes the title along; the panel opens below. One open at a time.
 - **Beam:** an approach step. Steps overlap by four columns and are pinned at the joint.
 - **Field:** graphite block with a steel baseline; lime outline on focus.
@@ -90,7 +90,7 @@ One idea: heavy parts on rails. They leave slowly, travel fast and stop dead (`-
 
 - `--quick` 180ms for colour, `--move` 520ms for controls, `--assemble` 900ms for sections.
 - **Hero, once per load:** guide lines drop, six sections of the logo slide into fixed windows cut along its own joints, then the lime comes on in one sweep. About two seconds. The headline, text and buttons are there from the first frame.
-- **On scroll:** headings slide out from behind a cut edge, screenshots are uncovered from the left, section lines run out, beams close up. Images drift slightly inside their frames.
+- **On scroll:** headings slide out from behind a cut edge, screenshots are uncovered from the left, section lines run out, beams close up. Project screenshots hold still once uncovered.
 - **Between pages:** the new page rises like a shutter and the header holds still.
 - Fades are not part of the language. Scrolling is never intercepted.
 - With reduced motion, or without JavaScript, everything is in its final place.

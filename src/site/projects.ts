@@ -1,16 +1,16 @@
 import dadsStoryLab from '../assets/projects/dads-story-lab.webp'
-import dadsStoryLabSmall from '../assets/projects/dads-story-lab-640.webp'
+import dadsStoryLabSmall from '../assets/projects/dads-story-lab-800.webp'
 import feelingWheel from '../assets/projects/feeling-wheel-for-men.webp'
-import feelingWheelSmall from '../assets/projects/feeling-wheel-for-men-640.webp'
+import feelingWheelSmall from '../assets/projects/feeling-wheel-for-men-800.webp'
 import boutique from '../assets/projects/boutique-storefront.webp'
-import boutiqueSmall from '../assets/projects/boutique-storefront-640.webp'
+import boutiqueSmall from '../assets/projects/boutique-storefront-800.webp'
 import roast from '../assets/projects/roast-my-bmw.webp'
-import roastSmall from '../assets/projects/roast-my-bmw-640.webp'
+import roastSmall from '../assets/projects/roast-my-bmw-800.webp'
 import pacAmp from '../assets/projects/pacamp.webp'
-import pacAmpSmall from '../assets/projects/pacamp-640.webp'
+import pacAmpSmall from '../assets/projects/pacamp-800.webp'
 import kaijuStomp from '../assets/projects/kaiju-stomp.webp'
 
-/** a screenshot at two widths, for srcset */
+/** a 4:3 screenshot at two widths, for srcset. Every project uses the same shape. */
 export interface Shot {
   src: string
   small?: string
@@ -47,14 +47,14 @@ export interface Project {
 export const PROJECTS: readonly Project[] = [
   {
     id: 'dads-story-lab',
-    title: "Dad's Story Lab",
+    title: "Dad’s Story Lab",
     kind: 'AI web app',
     problem: 'Bedtime needs a story, and kids want a say in it.',
     short: 'Kids pick the hero and the world, and AI writes a cozy bedtime story to read aloud.',
     summary:
       'A bedtime story maker built for reading together. Kids choose their hero, from foxes and pandas to dinosaurs, then pick a world and an adventure, and AI writes a cozy story sized for tonight: a quick tale, a classic story or a longer adventure. Every story is new, gentle and ready to read aloud.',
     tags: ['AI stories', 'Animals & dinos', 'Read aloud'],
-    image: { src: dadsStoryLab, small: dadsStoryLabSmall, width: 1090, height: 1250 },
+    image: { src: dadsStoryLab, small: dadsStoryLabSmall, width: 1600, height: 1200 },
     imageAlt: "Dad's Story Lab: choosing Fox as the hero, with a finished five-minute bedtime story open in front.",
     url: 'https://www.dadsstorylab.app',
   },
@@ -67,7 +67,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "Something's going on and you can't name it. The Feeling Wheel for Men starts with six core feelings and narrows them down to seventy-two precise words, asking a few guided questions along the way to help you land on the one that fits. A simple, practical way to build emotional literacy, one feeling at a time.",
     tags: ['Emotional literacy', 'Guided questions', 'Interactive wheel'],
-    image: { src: feelingWheel, small: feelingWheelSmall, width: 1180, height: 1250 },
+    image: { src: feelingWheel, small: feelingWheelSmall, width: 1600, height: 1200 },
     imageAlt: 'The Feeling Wheel for Men: a colour-coded wheel of six core feelings branching into seventy-two words.',
     url: 'https://www.feelingwheelformen.com',
   },
@@ -80,7 +80,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "A concept site for a women's fashion boutique that feels more like a window display than a catalog. It opens on a leather handbag modeled in code, which you can drag to turn. Scroll and the room warms to ivory, the bag gives way to a campaign portrait, and the page moves on to a draggable 3D collection and a sideways lookbook.",
     tags: ['Three.js', 'GSAP ScrollTrigger', 'Responsive'],
-    image: { src: boutique, small: boutiqueSmall, width: 1600, height: 925 },
+    image: { src: boutique, small: boutiqueSmall, width: 1600, height: 1200 },
     imageAlt: 'Boutique Storefront: a tan leather handbag modeled in 3D beside the words Good clothes, worn often.',
     url: '/boutique/',
     internal: true,
@@ -96,7 +96,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       'A single-file 8-bit arcade game written in plain JavaScript. Pick your kaiju, flatten a pixel city block by block, dodge the military as it fights back, and survive two boss fights. The sprites, the city and the sound are all made in code with Canvas 2D and Web Audio, and it plays right in the browser.',
     tags: ['Vanilla JS', 'Canvas 2D', 'Web Audio'],
-    image: { src: kaijuStomp, width: 632, height: 395 },
+    image: { src: kaijuStomp, width: 527, height: 395 },
     imageAlt: 'Kaiju Stomp: pixel-art monsters rampaging through a night-time city skyline under a full moon.',
     url: '/kaiju-stomp/',
     internal: true,
@@ -113,7 +113,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       'Upload a photo of a BMW and a panel of AI stewards reviews the evidence, then files the charges: chrome grilles, fake badges, oversized exhaust tips and more, each with a mock verdict. It runs on AI vision behind a serverless API and is designed mobile-first, so you can roast a car the moment you spot it.',
     tags: ['Claude Vision', 'Serverless API', 'Mobile-first'],
-    image: { src: roast, small: roastSmall, width: 1250, height: 1250 },
+    image: { src: roast, small: roastSmall, width: 1600, height: 1200 },
     imageAlt: "Roast My BMW: a photo upload bay beside a stewards' decision listing charges against a grey 3 Series.",
     url: 'https://roast-my-bmw.vercel.app',
   },
@@ -126,7 +126,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       'Remember picking a skin before picking a song? PacAmp brings the Winamp-era desktop player back in the browser: chunky buttons, a glowing track display and a one-click switch between green and amber skins. It connects to Spotify Premium, runs a hundred MilkDrop presets and five AVS-style visualizers, and comes with three demo tunes synthesized in code. It can also float on a Windows desktop as a small borderless window.',
     tags: ['Web Audio', 'Spotify SDK', 'MilkDrop visuals'],
-    image: { src: pacAmp, small: pacAmpSmall, width: 1160, height: 1250 },
+    image: { src: pacAmp, small: pacAmpSmall, width: 1600, height: 1200 },
     imageAlt: 'PacAmp: a retro music player in green and amber skins under a visualizer full of swirling purple shapes.',
     url: 'https://pacamp.vercel.app',
     note: 'Demo tunes play without a login',

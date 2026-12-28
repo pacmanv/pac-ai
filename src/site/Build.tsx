@@ -4,12 +4,12 @@ import { projectById } from './projects'
 import { projectLink } from './Work'
 import { Arrow, Cut, NavLink, NewTab, type Navigate } from './Chrome'
 
-function Row({ service, open, onToggle, onNavigate }: { service: Service; open: boolean; onToggle: () => void; onNavigate: Navigate }) {
+function Row({ service, open, onToggle, onNavigate }: { service: Service; open: boolean; onToggle: (button: HTMLElement) => void; onNavigate: Navigate }) {
   const { id, title, purpose, uses, related, note, noteLink } = service
   return (
     <li className="row" data-open={open || undefined}>
       <h3 className="row__head">
-        <button type="button" id={`row-${id}`} aria-expanded={open} aria-controls={`panel-${id}`} onClick={onToggle}>
+        <button type="button" id={`row-${id}`} aria-expanded={open} aria-controls={`panel-${id}`} onClick={(e) => onToggle(e.currentTarget)}>
           <span className="row__key" aria-hidden="true" />
           <span className="row__title">{title}</span>
           <svg className="row__sign" viewBox="0 0 20 20" width="28" height="28" aria-hidden="true">
@@ -59,6 +59,25 @@ function Row({ service, open, onToggle, onNavigate }: { service: Service; open: 
   )
 }
 
+/**
+ * Opening a row closes the one above it, which would pull the tapped title off a phone screen.
+ * Hold the title where it was tapped until the panels settle, unless the visitor starts scrolling.
+ */
+function holdInPlace(el: HTMLElement) {
+  const top = el.getBoundingClientRect().top
+  const end = performance.now() + 700
+  const stop = new AbortController()
+  for (const type of ['wheel', 'touchmove', 'keydown']) window.addEventListener(type, () => stop.abort(), { signal: stop.signal, passive: true })
+  const step = () => {
+    if (stop.signal.aborted) return
+    const moved = el.getBoundingClientRect().top - top
+    if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' })
+    if (performance.now() < end) requestAnimationFrame(step)
+    else stop.abort()
+  }
+  requestAnimationFrame(step)
+}
+
 /** Services as an index: one row open at a time, the first open to show how it works. */
 export function Build({ onNavigate }: { onNavigate: Navigate }) {
   const [open, setOpen] = useState<string | null>(BUILD.services[0].id)
@@ -72,7 +91,16 @@ export function Build({ onNavigate }: { onNavigate: Navigate }) {
       </header>
       <ul className="rows">
         {BUILD.services.map((s) => (
-          <Row key={s.id} service={s} open={open === s.id} onToggle={() => setOpen(open === s.id ? null : s.id)} onNavigate={onNavigate} />
+          <Row
+            key={s.id}
+            service={s}
+            open={open === s.id}
+            onToggle={(button) => {
+              holdInPlace(button)
+              setOpen(open === s.id ? null : s.id)
+            }}
+            onNavigate={onNavigate}
+          />
         ))}
       </ul>
     </section>

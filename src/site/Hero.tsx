@@ -6,7 +6,7 @@ import unlitSmall from '../assets/brand/pacos-unlit-1200.webp'
 import { HERO } from './content'
 import { Arrow } from './Chrome'
 
-const SIZES = '(max-width: 760px) 104vw, min(84vw, 122svh)'
+const SIZES = '(max-width: 760px) 95vw, min(84vw, 122svh)'
 
 /**
  * The logo is one supplied image. It is cut along its own joints: each window below is a fixed

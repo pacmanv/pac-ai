@@ -54,7 +54,7 @@ button, input, textarea {
 
 p {
   text-wrap: pretty;
-  max-width: 62ch;
+  max-width: 48ch;
 }
 
 ::selection {
@@ -119,6 +119,7 @@ main:focus {
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .display--xl {
@@ -232,13 +233,13 @@ button.link {
   --focus: var(--concrete);
 }
 
-.btn:disabled {
+.btn[aria-disabled='true'] {
   cursor: progress;
   opacity: 0.7;
 }
 
 @media (hover: hover) {
-  .btn:hover:not(:disabled) {
+  .btn:hover:not([aria-disabled='true']) {
     background-size: 100% 100%;
     color: var(--over-mark);
   }
@@ -300,7 +301,7 @@ button.link {
   transform: translateY(112%);
 }
 
-/* a screenshot behind a sliding cover; the picture drifts a little inside its frame */
+/* a screenshot behind a sliding cover */
 .feature__shot,
 .entry__shot,
 .human__photo,
@@ -321,8 +322,6 @@ button.link {
   clip-path: inset(0);
 }
 
-.feature__shot img,
-.entry__shot img,
 .human__photo img {
   position: absolute;
   inset: 0 0 auto;
@@ -334,10 +333,19 @@ button.link {
   clip-path: inset(0 100% 0 0);
 }
 
-.feature__shot img[data-pixelated],
-.entry__shot img[data-pixelated] {
-  height: 100%;
-  transform: none;
+/* every project screenshot, everywhere, is 4:3 and shown whole */
+.feature__shot,
+.entry__shot,
+.made__shot,
+.drawer__shot {
+  aspect-ratio: 4 / 3;
+}
+
+/* big enough to read, small enough that picture and words share one screen */
+.feature__shot,
+.entry__shot {
+  width: 100%;
+  max-width: 44rem;
 }
 
 /* ---------- header ---------- */
@@ -426,6 +434,7 @@ button.link {
   --logo-w: min(84vw, 122svh, 165svh - 23rem);
   --bite: calc(var(--logo-w) * 0.052);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   min-height: 100svh;
   overflow: clip;
@@ -581,31 +590,30 @@ button.link {
 .feature {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  margin-top: calc(var(--section) * 0.75);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+  margin-top: calc(var(--section) * 0.6);
+  padding: 0 var(--edge);
 }
 
 .work .head + .feature {
   margin-top: calc(var(--u) * 8);
 }
 
-.feature__shot {
-  grid-row: 1;
+/* sides alternate; sizes never do */
+.feature:nth-of-type(even) .feature__shot {
+  order: 1;
+  justify-self: end;
 }
 
 .feature__slab {
-  position: relative;
-  z-index: 1;
-  grid-row: 1;
-  align-self: end;
   display: grid;
   gap: calc(var(--u) * 2);
-  padding: calc(var(--u) * 5) var(--edge) 0;
-  background: var(--carbon);
 }
 
 .feature__slab p {
-  max-width: 34ch;
+  max-width: 38ch;
   color: var(--steel);
 }
 
@@ -651,72 +659,6 @@ button.link {
   }
 }
 
-.feature--left .feature__shot {
-  grid-column: 1 / 8;
-}
-
-.feature--left .feature__slab {
-  grid-column: 7 / 13;
-}
-
-.feature--right .feature__shot {
-  grid-column: 6 / 13;
-}
-
-.feature--right .feature__slab {
-  grid-column: 1 / 7;
-  align-self: start;
-  padding: 0 calc(var(--u) * 6) calc(var(--u) * 5) var(--edge);
-}
-
-.feature--wide .feature__shot {
-  grid-column: 1 / -1;
-}
-
-.feature--wide .feature__slab {
-  grid-column: 1 / 9;
-  grid-row: 2;
-  grid-template-columns: 1.35fr 1fr;
-  column-gap: var(--gap);
-  align-items: start;
-  margin-top: calc(var(--u) * -5);
-  padding-right: calc(var(--u) * 5);
-}
-
-.feature--wide .feature__slab > :nth-child(n + 3) {
-  grid-column: 2;
-}
-
-/* one project stands on steel, so the section isn't a single dark field */
-.feature--inset {
-  --focus: var(--carbon);
-  padding-block: calc(var(--section) * 0.6);
-  background: var(--steel);
-  color: var(--carbon);
-}
-
-.feature--inset .feature__slab {
-  background: none;
-}
-
-.feature--inset .feature__slab p {
-  color: var(--carbon);
-}
-
-.feature--inset .feature__go span {
-  background-image: linear-gradient(currentColor, currentColor);
-}
-
-.feature--inset .feature__shot {
-  grid-column: 2 / 9;
-}
-
-.feature--inset .feature__slab {
-  grid-column: 9 / 13;
-  align-self: center;
-  padding: 0 var(--edge) 0 calc(var(--gap) * 1.5);
-}
-
 .drawers {
   margin: var(--section) var(--edge) 0;
   border-bottom: var(--hair) solid var(--steel);
@@ -724,9 +666,10 @@ button.link {
 
 .drawer {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 17.6rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 15rem;
   align-items: center;
   gap: var(--gap);
+  padding: calc(var(--u) * 3) 0;
   border-top: var(--hair) solid var(--steel);
 }
 
@@ -736,7 +679,6 @@ button.link {
 }
 
 .drawer__shot {
-  height: 11rem;
   overflow: clip;
 }
 
@@ -744,13 +686,11 @@ button.link {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 32%;
-  clip-path: inset(9%);
-  transition: clip-path var(--move) var(--slide);
+  transition: scale var(--assemble) var(--settle);
 }
 
 .drawer:is(:hover, :focus-visible) img {
-  clip-path: inset(0);
+  scale: 1.025;
 }
 
 .work__more {
@@ -884,6 +824,7 @@ button.link {
 
 .row__uses li {
   max-width: 34ch;
+  text-wrap: pretty;
 }
 
 .row__note {
@@ -1056,6 +997,7 @@ button.link {
 }
 
 .field {
+  scroll-margin-top: calc(var(--header) + var(--u) * 3);
   display: grid;
   gap: var(--u);
   font-weight: 600;
@@ -1103,6 +1045,31 @@ button.link {
   background: var(--concrete);
   color: var(--carbon);
   max-width: none;
+}
+
+/* what to fix, under the field it belongs to */
+.field__error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--u);
+  font-weight: 500;
+}
+
+.field__error::before {
+  content: '';
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--lime);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--lime);
+}
+
+.form__note {
+  grid-column: 1 / -1;
+  color: var(--steel);
 }
 
 .form__trap {
@@ -1190,39 +1157,21 @@ main > .talk:first-child {
 
 .entry {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+  padding: calc(var(--section) * 0.6) var(--edge);
   scroll-margin-top: var(--header);
 }
 
-.entry__shot {
-  grid-column: 1 / 8;
-  grid-row: 1;
-  align-self: stretch;
-  width: 100%;
-  min-width: 0;
+.entry:nth-child(even) .entry__shot {
+  order: 1;
+  justify-self: end;
 }
 
 .entry__text {
-  grid-column: 8 / 13;
-  grid-row: 1;
   display: grid;
   gap: calc(var(--u) * 2);
-  padding: calc(var(--u) * 6) var(--edge) calc(var(--u) * 6) calc(var(--gap) * 1.5);
-}
-
-.entry:nth-child(even) .entry__shot {
-  grid-column: 6 / 13;
-}
-
-.entry:nth-child(even) .entry__text {
-  grid-column: 1 / 6;
-  padding: calc(var(--u) * 6) calc(var(--gap) * 1.5) calc(var(--u) * 6) var(--edge);
-}
-
-/* if a tall text column makes a wide picture crop, it loses the empty right side, not the words */
-.entry[data-wide] .entry__shot img {
-  object-position: 0 50%;
 }
 
 /* every second entry is set on concrete */
@@ -1307,8 +1256,7 @@ main > .talk:first-child {
 
 .made ul {
   display: grid;
-  grid-template-columns: 5fr 4fr 3fr;
-  align-items: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--u) * 6) var(--gap);
   margin-top: calc(var(--u) * 8);
 }
@@ -1316,10 +1264,6 @@ main > .talk:first-child {
 .made a {
   display: grid;
   gap: calc(var(--u) * 2.5);
-}
-
-.made__shot {
-  aspect-ratio: 1 / 1;
 }
 
 .made li p {
@@ -1437,44 +1381,24 @@ main > .talk:first-child {
   .head,
   .talk,
   .form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature,
   .human,
   .about,
-  .entry,
   .page-head {
     display: block;
   }
 
-  .feature--left .feature__shot {
-    margin-right: var(--edge);
+  .feature,
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--u) * 3);
   }
 
-  .feature--right .feature__shot {
-    margin-left: var(--edge);
-  }
-
-  .feature--inset .feature__shot {
-    margin-inline: var(--edge);
-  }
-
-  .feature .feature__slab {
-    display: grid;
-    grid-template-columns: 1fr;
-    width: calc(100% - var(--edge) * 2);
-    margin-top: 0;
-    padding: calc(var(--u) * 3) 0 0 var(--edge);
-  }
-
-  .feature--right .feature__slab,
-  .feature--inset .feature__slab {
-    margin-left: 0;
-  }
-
-  .feature--wide .feature__slab > :nth-child(n + 3) {
-    grid-column: 1;
+  .feature:nth-of-type(even) .feature__shot,
+  .entry:nth-child(even) .entry__shot {
+    order: 0;
   }
 
   .drawer {
@@ -1486,11 +1410,6 @@ main > .talk:first-child {
   .drawer__shot {
     grid-column: 2;
     grid-row: 1 / 3;
-    height: 6.5rem;
-  }
-
-  .drawer__shot img {
-    clip-path: none;
   }
 
   .drawer__title {
@@ -1590,10 +1509,6 @@ main > .talk:first-child {
     padding-block: var(--u) 0.2em;
   }
 
-  .entry .entry__text {
-    padding: calc(var(--u) * 4) var(--edge) calc(var(--u) * 8);
-  }
-
   .entry__go .btn {
     width: 100%;
   }
@@ -1607,7 +1522,8 @@ main > .talk:first-child {
   }
 }
 
-@media (max-width: 359px) {
+/* very narrow, or a phone with its text size turned up: the mark alone, so the links still fit */
+@media (max-width: 22.4rem) {
   .header__brand span {
     display: none;
   }

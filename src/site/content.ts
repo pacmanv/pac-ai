@@ -142,6 +142,12 @@ export const CONTACT = {
     /** what the button says when a mouse is over it */
     hover: 'Yo Pac',
     sending: 'Sending',
+    note: 'I need all three to reply.',
+  },
+  errors: {
+    idea: 'Tell me a little more, even one sentence.',
+    name: 'Add your name.',
+    email: 'Check this address. It should look like name@example.com.',
   },
   sent: { title: 'Message sent.', body: 'Thanks, {name}. I’ll reply to {email} within a couple of days.', again: 'Send another' },
   failed: { before: 'That didn’t go through, but nothing is lost. ', link: 'Open it as an email instead', after: ' and I’ll get back to you.' },
