@@ -58,6 +58,9 @@ export interface PixelText {
   destroy(): void
 }
 
+/** canvas fonts take the width as a keyword, while computed styles report a percentage */
+const STRETCH: Record<string, string> = { '112.5%': 'semi-expanded', '125%': 'expanded' }
+
 const now = () => performance.now() / 1000
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 const easeIn = (t: number) => t * t * t
@@ -110,7 +113,7 @@ export function createPixelText(el: HTMLElement, opts: PixelTextOptions = {}): P
     if (c.bmp && c.bmpKey === key) return c.bmp
     const raw = c.el.textContent ?? ''
     const text = cs.textTransform === 'uppercase' ? raw.toUpperCase() : cs.textTransform === 'lowercase' ? raw.toLowerCase() : raw
-    const font = `${cs.fontStyle} ${cs.fontWeight} ${fontPx * r}px ${cs.fontFamily}`
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${STRETCH[cs.fontStretch] ?? ''} ${fontPx * r}px ${cs.fontFamily}`
     const rect = c.el.getBoundingClientRect()
     const scale = c.el.offsetWidth ? rect.width / c.el.offsetWidth : 1
     const m = Math.ceil(fontPx * 0.45 * r)
