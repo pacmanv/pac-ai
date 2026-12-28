@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Pac confirmed the primary audience on 2026-12-28. Lines marked (to confirm) are inferred from the site and its code.
+> Rewritten 2026-12-28 from Pac's PacOS brief. Pac confirmed the primary audience the same day. Lines marked (to confirm) are inferred.
 
 ## Platform
 
@@ -15,33 +15,39 @@ web
 
 ## Product Purpose
 
-pacai.io is the portfolio and front door of Pac AI, Pac's independent studio. It shows finished work that visitors can open and use, says who is behind it, and turns interest into a conversation. Success is a visitor sending a real project enquiry.
+pacai.io is the front door of PacOS (Pac Operating System), Pac's independent technology practice. It shows finished work that visitors can open and use, says what Pac can build and how, introduces the person behind it, and turns interest into a conversation. Success is a visitor sending a real enquiry.
 
 ## Positioning
 
-One person takes an idea to a live product: a cloud engineer with nearly two decades in technology who uses AI to build. The proof is work people can open and use, not only pictures of it (to confirm).
+PacOS is an independent technology solutions consultancy: thoughtful engineering, creative development and practical digital solutions for real problems. It is **not** an AI agency and **not** an operating system product. AI is one tool within the practice.
+
+Capabilities: custom websites and web apps, business process automation, systems integration, data engineering and analytics, technology consulting, prototyping and digital product development.
+
+The brand should feel independent, inventive, technically competent and human: an experienced technologist who enjoys building things and solving problems.
 
 ## Operating Context
 
-- Pages: Home, Projects (`/portfolio`), About, Contact.
+- Pages: Home, Work (`/portfolio`), About, Contact.
 - Two projects run on the site itself: `/boutique/` and `/kaiju-stomp/`. The other four open on their own domains.
-- The described way of working is Envision, Prototype, Build & ship.
+- The way of working is Understand, Design, Engineer, Refine.
 - Copy lives in `src/site/content.ts`; projects live in `src/site/projects.ts`.
 
 ## Capabilities and Constraints
 
 - React 19, TypeScript and Vite, hosted on Vercel.
 - The contact form posts to `/api/contact`, which sends through Resend and needs `RESEND_API_KEY`. If sending fails, the page offers a direct email link.
-- Every page must work without animation and without WebGL.
+- Every page must work without animation, and its text must be readable without JavaScript.
 - Kaiju Stomp needs a keyboard, so it is not playable on phones today.
 - PacAmp's demo tunes play without a login; Spotify playback needs Premium.
 - Boutique Storefront is a concept store. Nothing is for sale, and it must never be presented as client work.
 
 ## Brand Commitments
 
-- Name: Pac AI. Tagline: "Imagine more. Build smarter."
-- Logo and mark: `brand/`, with usage notes in `brand/README.md`.
-- Voice (to confirm): first person, warm and plain-spoken, with some playfulness.
+- Name: PacOS. The domain stays pacai.io.
+- Headline: "From friction to function." Closing line: "What isn't working? Let's fix it."
+- Logo: the concrete, steel and lime PacOS lettering in `brand/pacos/`. Show it as an architectural object, never redraw it.
+- Voice: first person, plain, candid, a little playful. No agency phrases.
+- Never name a client. Never present Boutique Storefront as client work.
 
 ## Evidence on Hand
 
@@ -61,4 +67,4 @@ All to confirm.
 
 ## Accessibility & Inclusion
 
-Keep what the site already supports: reduced-motion versions of every page, screen-reader labels and a fallback without WebGL. No formal standard has been set.
+Keep what the site already supports: reduced-motion versions of every page, screen-reader labels and readable pages without JavaScript. No formal standard has been set.

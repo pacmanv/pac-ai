@@ -1,4 +1,20 @@
-# Pac AI logo
+# PacOS brand
+
+`pacos/` holds the two supplied logo images. They are the source for everything the site uses:
+
+| File | Made from it |
+| --- | --- |
+| `pacos/pacos-wordmark.webp` | `src/assets/brand/pacos-unlit-*` (the lettering cut out, lights off), `pacos-lime-*` (only the lit parts) and `pacos-shadow`; also `public/og-image.png` |
+| `pacos/pacos-p-mark.jpeg` | `src/assets/brand/mark.webp`, the favicons and the iPhone icon |
+
+The cut-outs were traced by hand along the lettering's edges and enlarged 2x with ESRGAN. Nothing was redrawn.
+Colours and usage rules are in `DESIGN.md`.
+
+---
+
+# Retired: Pac AI logo
+
+Everything below belongs to the previous identity and is kept for reference only.
 
 A frosted-glass tile holding a bold **P** with a lime AI spark in its bowl, plus the
 "Pac **AI**" wordmark (Inter Bold + Instrument Serif Italic, the site's typefaces, converted

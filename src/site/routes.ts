@@ -4,34 +4,57 @@ import type { MouseEvent } from 'react'
 export type PagePath = '/' | '/portfolio' | '/about' | '/contact'
 
 export interface PageInfo {
-  path: Exclude<PagePath, '/'>
+  path: PagePath
+  /** the name used in navigation */
+  label: string
+  /** document title */
   title: string
-  index: number
+  description: string
 }
 
+/**
+ * Titles and descriptions are used twice: by the browser on navigation, and by
+ * scripts/prerender.mjs, which writes them into each page's static HTML.
+ */
 export const PAGES: readonly PageInfo[] = [
-  { path: '/portfolio', title: 'Projects', index: 1 },
-  { path: '/about', title: 'About', index: 2 },
-  { path: '/contact', title: 'Contact', index: 3 },
+  {
+    path: '/',
+    label: 'Home',
+    title: 'PacOS | Independent technology solutions',
+    description:
+      'PacOS is Pac’s independent technology practice: custom websites and web apps, automation, systems integration, data engineering, consulting and prototypes.',
+  },
+  {
+    path: '/portfolio',
+    label: 'Work',
+    title: 'Work | PacOS',
+    description: 'Projects designed and built by Pac: web apps, a concept store, a music player and an arcade game. All of them are live to use.',
+  },
+  {
+    path: '/about',
+    label: 'About',
+    title: 'About Pac | PacOS',
+    description: 'Pac is a cloud engineer with nearly two decades in technology, a proud dad, and the person behind PacOS.',
+  },
+  {
+    path: '/contact',
+    label: 'Contact',
+    title: 'Contact | PacOS',
+    description: 'What isn’t working? Tell Pac about it in a sentence or two and get a reply within a couple of days.',
+  },
 ]
 
-const HOME_TITLE = 'Pac AI | Imagine More, Build Smarter'
+/** Pages listed in the header and footer. */
+export const NAV = PAGES.filter((p) => p.path !== '/')
 
 /** Map any pathname onto a known page; unknown paths fall back to the landing page. */
 export function toPagePath(pathname: string): PagePath {
   const clean = pathname.replace(/\/+$/, '') || '/'
-  if (clean === '/') return '/'
-  const page = PAGES.find((p) => p.path === clean)
-  return page ? page.path : '/'
+  return PAGES.find((p) => p.path === clean)?.path ?? '/'
 }
 
-export function pageFor(path: PagePath): PageInfo | undefined {
-  return PAGES.find((p) => p.path === path)
-}
-
-export function titleFor(path: PagePath): string {
-  const page = pageFor(path)
-  return page ? `${page.title} | Pac AI` : HOME_TITLE
+export function pageFor(path: PagePath): PageInfo {
+  return PAGES.find((p) => p.path === path) ?? PAGES[0]
 }
 
 /**

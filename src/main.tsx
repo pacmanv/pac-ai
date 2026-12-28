@@ -1,13 +1,24 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import '@fontsource/instrument-serif/400-italic.css'
-import '@fontsource-variable/inter'
-import '@fontsource/ibm-plex-mono/500.css'
-import './styles.css'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import '@fontsource/special-gothic-expanded-one/400.css'
+import '@fontsource-variable/special-gothic/wght.css'
+import './styles/tokens.css'
+import './styles/site.css'
 import App from './App'
+import { toPagePath } from './site/routes'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const path = toPagePath(window.location.pathname)
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialPath={path} />
+  </StrictMode>
 )
+
+// The build writes real HTML for each page (scripts/prerender.mjs). Take it over when it
+// matches this address; otherwise (dev server, unknown path) render from scratch.
+if (root.dataset.page === path) hydrateRoot(root, app)
+else {
+  root.replaceChildren()
+  createRoot(root).render(app)
+}
