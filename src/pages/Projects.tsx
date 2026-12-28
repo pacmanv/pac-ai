@@ -1,7 +1,7 @@
 import { Arrow, Closing, Cut, NewTab, type Navigate } from '../site/Chrome'
 import { WORK } from '../site/content'
 import { PROJECTS } from '../site/projects'
-import { linkLabel, projectLink, Screenshot } from '../site/Work'
+import { frameRatio, linkLabel, projectLink, Screenshot } from '../site/Work'
 
 /** Every project, with the full story. Pictures alternate sides and sit on a shared baseline grid. */
 export default function Projects({ onNavigate }: { onNavigate: Navigate }) {
@@ -27,8 +27,8 @@ export default function Projects({ onNavigate }: { onNavigate: Navigate }) {
 
       <div className="entries">
         {PROJECTS.map((p, i) => (
-          <article key={p.id} id={p.id} className="entry" aria-labelledby={`${p.id}-title`}>
-            <a className="entry__shot" {...projectLink(p)} tabIndex={-1} aria-hidden="true" data-cut data-scrub="through" style={{ aspectRatio: Math.max(1, p.image.width / p.image.height) }}>
+          <article key={p.id} id={p.id} className="entry" data-wide={p.image.width / p.image.height > 1.5 || undefined} aria-labelledby={`${p.id}-title`}>
+            <a className="entry__shot" {...projectLink(p)} tabIndex={-1} aria-hidden="true" data-cut data-scrub="through" style={{ aspectRatio: frameRatio(p) }}>
               <Screenshot shot={p.image} alt="" sizes="(max-width: 760px) 100vw, 50vw" pixelated={p.pixelated} eager={i === 0} />
             </a>
             <div className="entry__text">

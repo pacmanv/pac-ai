@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import mark from '../assets/brand/mark.webp'
 import { CONTACT, CONTACT_EMAIL, INSTAGRAM, LINKEDIN, YEAR } from './content'
 import { NAV, linkHandler, type PagePath } from './routes'
@@ -36,6 +36,24 @@ export function Arrow({ direction = 'right' }: { direction?: 'right' | 'down' | 
   )
 }
 
+/**
+ * The display face's f runs into the dot of a following i. Tight tracking turns the ligature
+ * off, so that one pair gets its room back.
+ */
+export function Kerned({ children }: { children: string }) {
+  const [first, ...rest] = children.split('fi')
+  return (
+    <>
+      {first}
+      {rest.map((part, i) => (
+        <Fragment key={i}>
+          <span className="kern-fi">f</span>i{part}
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 /** Lines of display type that slide out from behind a cut edge. */
 export function Cut({ lines }: { lines: readonly string[] }) {
   return (
@@ -43,7 +61,7 @@ export function Cut({ lines }: { lines: readonly string[] }) {
       {lines.map((line, i) => (
         <span className="cut" data-cut key={line} style={{ '--line': i }}>
           <span className="cut__type">
-            {line}
+            <Kerned>{line}</Kerned>
             {i < lines.length - 1 ? ' ' : ''}
           </span>
         </span>
@@ -66,7 +84,7 @@ export function Header({ current, onNavigate }: { current: PagePath; onNavigate:
   }, [])
 
   return (
-    <header className="header" data-solid={solid || current === '/about' || undefined}>
+    <header className="header" data-solid={solid || current === '/about' || undefined} data-over-logo={current === '/' || undefined}>
       <NavLink to="/" onNavigate={onNavigate} className="header__brand" current={current === '/'}>
         <img src={mark} alt="PacOS" width="40" height="40" />
         <span aria-hidden="true">PacOS</span>

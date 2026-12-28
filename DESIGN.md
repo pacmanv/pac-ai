@@ -62,7 +62,8 @@ material, content sits on hard edges, and parts slide into place.
 
 - Twelve columns, `--edge` margins, `--gap` gutters, `--section` between sections. All spacing is a multiple of `--u` (8px).
 - Compositions are lopsided on purpose. Images run to a screen edge, and text slabs in the ground colour bite into an image corner.
-- Two project features in a row never share a layout.
+- Two project features in a row never share a layout, and one stands on steel.
+- Screenshots are framed at their own proportions (`frameRatio`), so interface text is never sliced.
 
 ## Elevation & Depth
 

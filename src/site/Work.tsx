@@ -19,6 +19,14 @@ export function Screenshot({ shot, alt, sizes, pixelated, eager }: { shot: Shot;
   )
 }
 
+/**
+ * The frame a screenshot sits in. Pictures drift inside their frame, so the frame is 5% shorter
+ * than the picture and nothing is lost at the sides. Pixel art stays put and is shown whole.
+ */
+export function frameRatio({ image, pixelated }: Project): number {
+  return (image.width / image.height) * (pixelated ? 1 : 1.05)
+}
+
 /** Props for a link to a project: its own page here, or a new tab elsewhere. */
 export function projectLink(project: Project) {
   return project.internal ? { href: project.url } : { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
@@ -33,7 +41,7 @@ function Feature({ id, layout, sizes }: { id: string; layout: 'left' | 'right' |
   const project = projectById(id)
   return (
     <article className={`feature feature--${layout}`}>
-      <a className="feature__shot" {...projectLink(project)} tabIndex={-1} aria-hidden="true" data-cut data-scrub="through">
+      <a className="feature__shot" {...projectLink(project)} tabIndex={-1} aria-hidden="true" data-cut data-scrub="through" style={{ aspectRatio: frameRatio(project) }}>
         <Screenshot shot={project.image} alt="" sizes={sizes} />
       </a>
       <div className="feature__slab">
@@ -54,7 +62,7 @@ function Feature({ id, layout, sizes }: { id: string; layout: 'left' | 'right' |
   )
 }
 
-/** The remaining projects as rows; the picture's shutter opens on hover or focus. */
+/** The remaining projects as rows; the picture opens to its full frame on hover or focus. */
 function Drawer({ id }: { id: string }) {
   const project = projectById(id)
   return (
@@ -64,7 +72,9 @@ function Drawer({ id }: { id: string }) {
           {project.title}
           {!project.internal && <NewTab />}
         </span>
-        <span className="drawer__text">{project.short}</span>
+        <span className="drawer__text">
+          {project.short} {project.pixelated && `${project.note}.`}
+        </span>
         <span className="drawer__shot">
           <Screenshot shot={project.image} alt="" sizes="22rem" pixelated={project.pixelated} />
         </span>

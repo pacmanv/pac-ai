@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { CONTACT, CONTACT_EMAIL } from './content'
-import { Arrow } from './Chrome'
+import { Arrow, Cut } from './Chrome'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 
@@ -101,11 +101,7 @@ export function Conversation({ as: Heading }: { as: 'h1' | 'h2' }) {
   return (
     <section id="contact" className="talk" aria-labelledby="contact-title">
       <Heading id="contact-title" className="display display--xl">
-        {CONTACT.title.map((line, i) => (
-          <span className="cut" data-cut key={line} style={{ '--line': i }}>
-            <span className="cut__type">{line} </span>
-          </span>
-        ))}
+        <Cut lines={CONTACT.title} />
       </Heading>
       <div className="talk__aside">
         <p className="talk__lead">{CONTACT.lead}</p>

@@ -80,7 +80,7 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "A concept site for a women's fashion boutique that feels more like a window display than a catalog. It opens on a leather handbag modeled in code, which you can drag to turn. Scroll and the room warms to ivory, the bag gives way to a campaign portrait, and the page moves on to a draggable 3D collection and a sideways lookbook.",
     tags: ['Three.js', 'GSAP ScrollTrigger', 'Responsive'],
-    image: { src: boutique, small: boutiqueSmall, width: 1600, height: 1000 },
+    image: { src: boutique, small: boutiqueSmall, width: 1600, height: 925 },
     imageAlt: 'Boutique Storefront: a tan leather handbag modeled in 3D beside the words Good clothes, worn often.',
     url: '/boutique/',
     internal: true,
@@ -101,7 +101,7 @@ export const PROJECTS: readonly Project[] = [
     url: '/kaiju-stomp/',
     internal: true,
     linkLabel: 'Play in browser',
-    note: 'Keyboard required',
+    note: 'Needs a keyboard',
     pixelated: true,
   },
   {

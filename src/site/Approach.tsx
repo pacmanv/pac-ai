@@ -1,5 +1,5 @@
 import { APPROACH } from './content'
-import { Cut } from './Chrome'
+import { Cut, Kerned } from './Chrome'
 
 /**
  * Four beams that slide in along their courses as the section scrolls into view. When two
@@ -17,7 +17,7 @@ export function Approach() {
       <ol className="beams" data-scrub="arrive">
         {APPROACH.steps.map((step, i) => (
           <li key={step.title} className="beam" style={{ '--i': i, '--from': i % 2 ? -1 : 1 }}>
-            <h3 className="beam__title">{step.title}</h3>
+            <h3 className="beam__title"><Kerned>{step.title}</Kerned></h3>
             <p>{step.body}</p>
             {i > 0 && <span className="beam__pin" aria-hidden="true" />}
           </li>
