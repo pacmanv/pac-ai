@@ -1,0 +1,3 @@
+# Impeccable launchers: sh breaks on CRLF, cmd.exe breaks on LF
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+*.cmd text eol=crlf
