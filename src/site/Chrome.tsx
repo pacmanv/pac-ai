@@ -86,7 +86,7 @@ export function Header({ current, onNavigate }: { current: PagePath; onNavigate:
   return (
     <header className="header" data-solid={solid || current === '/about' || undefined} data-over-logo={current === '/' || undefined}>
       <NavLink to="/" onNavigate={onNavigate} className="header__brand" current={current === '/'}>
-        <img src={mark} alt="PacOS" width="40" height="40" />
+        <img src={mark} alt="PacOS" width="39" height="48" />
         <span aria-hidden="true">PacOS</span>
       </NavLink>
       <nav className="header__nav" aria-label="Main">

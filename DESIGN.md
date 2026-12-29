@@ -97,7 +97,7 @@ One idea: heavy parts on rails. They leave slowly, travel fast and stop dead (`-
 
 ## Do's and Don'ts
 
-- Do let the logo be enormous or leave it out. Between the hero and the 40px header mark there is no middle size.
+- Do let the logo be enormous or leave it out. Between the hero and the 48px header mark (the single P, unframed) there is no middle size.
 - Do say what a project solved before saying what it is.
 - Don't add section numbers, eyebrow labels, version numbers, status lights, coordinates or fake readouts.
 - Don't use gradients as decoration, glass, glows, pills, cards with icons, particles, custom cursors or a loading screen.

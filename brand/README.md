@@ -5,7 +5,7 @@
 | File | Made from it |
 | --- | --- |
 | `pacos/pacos-wordmark.webp` | `src/assets/brand/pacos-unlit-*` (the lettering cut out, lights off), `pacos-lime-*` (only the lit parts) and `pacos-shadow`; also `public/og-image.png` |
-| `pacos/pacos-p-mark.jpeg` | `src/assets/brand/mark.webp`, the favicons and the iPhone icon |
+| `pacos/pacos-p-mark.jpeg` | `src/assets/brand/mark.webp` (the single P mark, cut out, for the header); the favicons and the iPhone icon |
 
 The cut-outs were traced by hand along the lettering's edges and enlarged 2x with ESRGAN. Nothing was redrawn.
 Colours and usage rules are in `DESIGN.md`.
