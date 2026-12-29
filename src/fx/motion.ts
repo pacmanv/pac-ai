@@ -1,131 +1,91 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
-import Lenis from 'lenis'
-import type { ShaderField } from './ShaderField'
-
-gsap.registerPlugin(ScrollTrigger, SplitText)
-
 /**
- * Site-wide motion singletons: the smooth scroller and the shader field.
- * Pages reach them through `fx` instead of prop-drilling.
+ * All of the site's scroll motion, in one small file and without a library.
+ * Scrolling stays native: this only reads the scroll position.
+ *
+ * Markup attributes:
+ * - `data-cut`     a one-time sectional reveal. The CSS hides nothing by itself; elements
+ *                  still below the fold get `.is-waiting` here and lose it as they arrive.
+ * - `data-scrub`   continuous progress written to the CSS variable `--p`:
+ *                  "through" runs 0 to 1 while the element crosses the viewport,
+ *                  "arrive"  runs 0 to 1 while it scrolls into full view,
+ *                  "leave"   runs 0 to 1 while it scrolls off the top.
+ *
+ * With reduced motion (or if this never runs) every element sits in its finished state.
  */
-export const fx: { lenis: Lenis | null; field: ShaderField | null } = { lenis: null, field: null }
+export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
-const lenisTick = (t: number) => fx.lenis?.raf(t * 1000)
+const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
-/** One loop for Lenis and ScrollTrigger (GSAP's ticker drives both). Returns a cleanup. */
-export function startSmoothScroll(): () => void {
-  const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
-  fx.lenis = lenis
-  lenis.on('scroll', ScrollTrigger.update)
-  gsap.ticker.add(lenisTick)
-  gsap.ticker.lagSmoothing(0)
-  return () => {
-    gsap.ticker.remove(lenisTick)
-    lenis.destroy()
-    fx.lenis = null
+function progress(el: HTMLElement, vh: number): number {
+  const { top, height } = el.getBoundingClientRect()
+  switch (el.dataset.scrub) {
+    case 'arrive':
+      return clamp((vh * 0.92 - top) / (Math.min(height, vh) * 0.95))
+    case 'leave':
+      return clamp(-top / height)
+    default:
+      return clamp((vh - top) / (vh + height))
   }
 }
 
-export function scrollToTop(immediate = true) {
-  if (fx.lenis) fx.lenis.scrollTo(0, { immediate, force: true })
-  else window.scrollTo(0, 0)
-}
+export function bindMotion(root: HTMLElement): () => void {
+  if (window.matchMedia(REDUCED_MOTION).matches) return () => {}
 
-export function lockScroll(locked: boolean) {
-  if (!fx.lenis) return
-  if (locked) fx.lenis.stop()
-  else fx.lenis.start()
-}
+  const cuts = Array.from(root.querySelectorAll<HTMLElement>('[data-cut]'))
+  const scrubs = Array.from(root.querySelectorAll<HTMLElement>('[data-scrub]'))
 
-/** Resolves once the web fonts are in, so split text breaks on the right lines. */
-// `document.fonts.ready` alone resolves at once if the downloads haven't started yet (common on a
-// slow phone connection), so ask for each face the effects measure explicitly. Capped at 3.5 s so a
-// font that never arrives can't hold the page hostage.
-export const fontsReady: Promise<unknown> =
-  typeof document !== 'undefined' && document.fonts
-    ? Promise.race([
-        Promise.all([
-          document.fonts.load('700 100px "Inter Variable"'),
-          document.fonts.load('italic 400 100px "Instrument Serif"'),
-          document.fonts.load('500 16px "IBM Plex Mono"'),
-        ]).then(() => document.fonts.ready),
-        new Promise((resolve) => setTimeout(resolve, 3500)),
-      ]).catch(() => undefined)
-    : Promise.resolve()
+  const arrive = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.remove('is-waiting')
+        arrive.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -12% 0px' },
+  )
+  for (const el of cuts) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) continue
+    el.classList.add('is-waiting')
+    arrive.observe(el)
+  }
 
-/**
- * Split an element into masked lines and characters for a rise-up reveal.
- * Returns the split so the caller can revert it on cleanup.
- */
-export function splitChars(el: Element) {
-  return SplitText.create(el, {
-    type: 'lines, words, chars',
-    linesClass: 'split-line',
-    wordsClass: 'split-word',
-    charsClass: 'split-char',
-    mask: 'lines',
+  // only elements near the viewport are measured on scroll
+  const near = new Set<HTMLElement>()
+  let frame = 0
+  const paint = () => {
+    frame = 0
+    const vh = window.innerHeight
+    for (const el of near) el.style.setProperty('--p', progress(el, vh).toFixed(4))
+  }
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(paint)
+  }
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement
+        if (entry.isIntersecting) near.add(el)
+        else if (near.delete(el)) el.style.setProperty('--p', progress(el, window.innerHeight).toFixed(4))
+      }
+      request()
+    },
+    { rootMargin: '10% 0px' },
+  )
+  scrubs.forEach((el) => {
+    el.style.setProperty('--p', progress(el, window.innerHeight).toFixed(4))
+    nearby.observe(el)
   })
-}
+  window.addEventListener('scroll', request, { passive: true })
+  window.addEventListener('resize', request)
 
-/**
- * Magnetic hover: elements marked `data-magnetic` lean toward the pointer and
- * spring back on leave. Fine pointers only. Returns a cleanup.
- */
-export function bindMagnetics(root: ParentNode): () => void {
-  if (!window.matchMedia('(pointer: fine)').matches) return () => {}
-  const offs: (() => void)[] = []
-  root.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    const strength = Number(el.dataset.magnetic) || 0.35
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' })
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' })
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect()
-      xTo((e.clientX - (r.left + r.width / 2)) * strength)
-      yTo((e.clientY - (r.top + r.height / 2)) * strength)
-    }
-    const leave = () => {
-      gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)', overwrite: true })
-    }
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerleave', leave)
-    offs.push(() => {
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerleave', leave)
-      gsap.set(el, { clearProps: 'transform' })
-    })
-  })
-  return () => offs.forEach((off) => off())
-}
-
-/** Pointer-follow 3D tilt for cards marked `data-tilt`. Fine pointers only. Returns a cleanup. */
-export function bindTilt(root: ParentNode): () => void {
-  if (!window.matchMedia('(pointer: fine)').matches) return () => {}
-  const offs: (() => void)[] = []
-  root.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
-    const max = Number(el.dataset.tilt) || 8
-    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3.out' })
-    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' })
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect()
-      const px = (e.clientX - r.left) / r.width - 0.5
-      const py = (e.clientY - r.top) / r.height - 0.5
-      ry(px * max * 2)
-      rx(-py * max * 2)
-      el.style.setProperty('--mx', `${(px + 0.5) * 100}%`)
-      el.style.setProperty('--my', `${(py + 0.5) * 100}%`)
-    }
-    const leave = () => {
-      rx(0)
-      ry(0)
-    }
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerleave', leave)
-    offs.push(() => {
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerleave', leave)
-    })
-  })
-  return () => offs.forEach((off) => off())
+  return () => {
+    arrive.disconnect()
+    nearby.disconnect()
+    cancelAnimationFrame(frame)
+    window.removeEventListener('scroll', request)
+    window.removeEventListener('resize', request)
+    cuts.forEach((el) => el.classList.remove('is-waiting'))
+    scrubs.forEach((el) => el.style.removeProperty('--p'))
+  }
 }

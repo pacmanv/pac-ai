@@ -1,29 +1,24 @@
-# Pac AI: imagine more, build smarter
+# PacOS
 
-Portfolio site for Pac AI, live at **https://www.pacai.io** (also https://pac-ai-phi.vercel.app).
-
-A dark, cinematic studio site. A live WebGL ink field flows behind every page and swirls around the
-pointer; headlines rise in character by character; the home page runs a pinned horizontal showcase where the
-project cards swing through in 3D as you scroll. A custom cursor, magnetic buttons and a full-screen wipe
-between pages finish it off.
+The site of PacOS, Pac's independent technology practice, live at **https://www.pacai.io**
+(also https://pac-ai-phi.vercel.app).
 
 ## Pages
 
 | Path | What's there |
 | --- | --- |
-| `/` | Hero, marquee, scroll-lit statement, pinned 3D work showcase, process, call to action |
-| `/portfolio` | Work: one large row per project, with clip-path reveals and pointer tilt |
-| `/about` | Studio bio, principles and toolkit (draft copy) |
-| `/contact` | A form that opens a pre-filled email, plus the address (draft copy) |
+| `/` | The logo hero, selected work, what I build, the approach, the person behind it, contact |
+| `/portfolio` | Every project with its full story |
+| `/about` | Pac's background |
+| `/contact` | The contact form and direct email |
 | `/boutique/` | Boutique Storefront, a concept fashion store with a 3D handbag |
 | `/kaiju-stomp/` | Kaiju Stomp showcase with the playable 8-bit game (keyboard) |
 
 ## Stack
 
-React 19, TypeScript and Vite. The backdrop is a hand-written WebGL shader (`src/fx/ShaderField.ts`): one
-fullscreen triangle of domain-warped noise, rendered at reduced resolution. Motion is GSAP (ScrollTrigger,
-SplitText) with Lenis smooth scrolling on one shared ticker. Visitors who prefer reduced motion get every page
-without the animation, smooth scrolling, loader or custom cursor; browsers without WebGL get a CSS gradient.
+React 19, TypeScript and Vite, with no animation library. Motion is CSS, plus one small file that reads the
+scroll position. Scrolling is always native. Page changes use the View Transitions API and fall back to an
+instant swap. The build prerenders each page, so the text reads without JavaScript.
 
 ## Develop
 
@@ -36,14 +31,19 @@ npm run preview   # serve the production build
 
 ## Where things live
 
-- `src/site/content.ts` — **site copy**: hero, statement, process, About and Contact text, contact email
-- `src/site/projects.ts` — **portfolio content**: titles, summaries, tags and links
-- `src/pages/` — the four pages
-- `src/App.tsx` — routing, intro loader, page wipe, backdrop and cursor
-- `src/fx/` — shader field, cursor, smooth scroll, magnetic/tilt effects and the shared reveal hook
-- `src/styles.css` — all styles (colour tokens at the top)
-- `public/boutique/` — the Boutique Storefront concept site, served as-is
-- `public/kaiju-stomp/` — the Kaiju Stomp showcase and game, served as-is
+- `src/site/content.ts`: **site copy**, the six services and the contact address
+- `src/site/projects.ts`: **portfolio content**: titles, summaries, tags, links and screenshots
+- `src/site/routes.ts`: page addresses, titles and descriptions
+- `src/site/`: the sections (`Hero`, `Work`, `Build`, `Approach`, `ContactForm`) and shared parts (`Chrome`)
+- `src/pages/`: the four pages
+- `src/fx/motion.ts`: all scroll motion
+- `src/styles/tokens.css`: colour, type, space, line and motion tokens; `src/styles/site.css`: everything else
+- `src/assets/brand/`: the cut-out logo layers and the concrete and steel textures
+- `scripts/prerender.mjs`: writes real HTML for each page after the Vite build
+- `api/contact.js`: the contact form's backend; needs `RESEND_API_KEY` in Vercel to send
+- `public/boutique/`, `public/kaiju-stomp/`: two projects served as-is
+
+`DESIGN.md` documents the design system. `PRODUCT.md` holds the positioning.
 
 ## Deploy
 

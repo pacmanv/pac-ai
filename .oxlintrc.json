@@ -1,5 +1,5 @@
 {
-  "ignorePatterns": [".claude"],
+  "ignorePatterns": [".claude", ".prerender"],
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
   "rules": {

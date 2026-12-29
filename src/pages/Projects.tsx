@@ -1,132 +1,58 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { usePageFx } from '../fx/usePageFx'
-import { Finale } from '../site/Chrome'
-import { PROJECTS, type Project } from '../site/projects'
-import type { PagePath } from '../site/routes'
+import { Arrow, Closing, Cut, NewTab, type Navigate } from '../site/Chrome'
+import { WORK } from '../site/content'
+import { PROJECTS } from '../site/projects'
+import { linkLabel, projectLink, Screenshot } from '../site/Work'
 
-function hostOf(url: string): string {
-  return new URL(url).host
-}
-
-/** The full portfolio: one large, alternating row per project. */
-export default function Projects({ onNavigate, reduced, delay }: { onNavigate: (to: PagePath) => void; reduced: boolean; delay: number }) {
-  const rootRef = useRef<HTMLElement>(null)
-
-  usePageFx(
-    rootRef,
-    reduced,
-    (_root, q) => {
-      q('.prow').forEach((row) => {
-        const media = row.querySelector('.prow__media')
-        const img = row.querySelector('.prow__img')
-        gsap
-          .timeline({ scrollTrigger: { trigger: row, start: 'top 80%', once: true } })
-          .fromTo(media, { clipPath: 'inset(18% 12% 18% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.5, ease: 'expo.inOut' })
-          .fromTo(img, { scale: 1.35 }, { scale: 1.08, duration: 1.8, ease: 'expo.out' }, 0)
-        gsap.fromTo(
-          img,
-          { yPercent: -4 },
-          { yPercent: 4, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } },
-        )
-        gsap.fromTo(
-          row.querySelector('.prow__ghost'),
-          { yPercent: 30 },
-          { yPercent: -30, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } },
-        )
-      })
-    },
-    delay,
-  )
-
+/** Every project, with the full story. Pictures alternate sides and are all the same size. */
+export default function Projects({ onNavigate }: { onNavigate: Navigate }) {
   return (
-    <main ref={rootRef} id="main" className="page page--inner">
-      <header className="phead">
-        <p className="eyebrow" data-reveal>
-          <span className="eyebrow__dot" /> Projects · {String(PROJECTS.length).padStart(2, '0')}
-        </p>
-        <h1 className="phead__title">
-          <span className="phead__line" data-pixel="now">
-            Featured
-          </span>
-          <span className="phead__line phead__line--accent" data-pixel="now">
-            projects.
-          </span>
+    <>
+      <header className="page-head">
+        <h1 className="display display--xl">
+          <Cut lines={['The work']} />
         </h1>
-        <p className="phead__lead" data-reveal>
-          AI apps, interactive tools, a music player and a game. Each one started as a rough idea and ended up live on the web.
-        </p>
-      </header>
-
-      <ol className="plist">
-        {PROJECTS.map((p, i) => (
-          <ProjectRow key={p.id} project={p} index={i} />
-        ))}
-      </ol>
-
-      <Finale onNavigate={onNavigate} />
-    </main>
-  )
-}
-
-function ProjectRow({ project, index }: { project: Project; index: number }) {
-  const titleId = `project-${project.id}`
-  const external = project.url && !project.internal
-  return (
-    <li className={`prow${index % 2 ? ' prow--flip' : ''}`}>
-      <article className="prow__card" aria-labelledby={titleId}>
-        <span className="prow__ghost" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div className="prow__tilt" data-tilt="5">
-          <div className="prow__media" data-cursor={project.cursor ?? 'Visit'}>
-            <img
-              className={`prow__img${project.pixelated ? ' is-pixel' : ''}`}
-              src={project.image}
-              alt={project.imageAlt}
-              width={project.width}
-              height={project.height}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-            <span className="prow__shine" aria-hidden="true" />
-          </div>
-        </div>
-        <div className="prow__text">
-          <p className="prow__kind" data-reveal>
-            {project.kind}
-          </p>
-          <h2 id={titleId} className="prow__title" data-split>
-            {project.title}
-          </h2>
-          <p className="prow__summary" data-reveal>
-            {project.summary}
-          </p>
-          <ul className="tags" aria-label="Tags" data-reveal>
-            {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+        <p className="head__lead">{WORK.lead}</p>
+        <nav aria-label="Projects on this page" className="page-head__index">
+          <ul>
+            {PROJECTS.map((p) => (
+              <li key={p.id}>
+                <a className="link" href={`#${p.id}`}>
+                  {p.title}
+                </a>
+              </li>
             ))}
           </ul>
-          {(project.url || project.note) && (
-            <div className="prow__actions" data-reveal>
-              {project.url && (
-                <a
-                  className="btn btn--accent"
-                  href={project.url}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                  data-magnetic="0.25"
-                >
-                  {project.linkLabel ?? (external ? `Visit ${hostOf(project.url)}` : 'Open')}
-                  <span aria-hidden="true">{external ? '↗' : '→'}</span>
-                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+        </nav>
+      </header>
+
+      <div className="entries">
+        {PROJECTS.map((p, i) => (
+          <article key={p.id} id={p.id} className="entry" aria-labelledby={`${p.id}-title`}>
+            <a className="entry__shot" {...projectLink(p)} tabIndex={-1} aria-hidden="true" data-cut>
+              <Screenshot shot={p.image} alt="" sizes="(max-width: 760px) 92vw, 45vw" pixelated={p.pixelated} eager={i === 0} />
+            </a>
+            <div className="entry__text">
+              <h2 id={`${p.id}-title`} className="display display--m">
+                {p.title}
+              </h2>
+              <p className="entry__kind">{p.kind}</p>
+              <p>{p.summary}</p>
+              <p className="entry__made">{p.tags.join(', ')}</p>
+              <p className="entry__go">
+                <a className="btn" {...projectLink(p)}>
+                  <span>
+                    {linkLabel(p)}
+                    {!p.internal && <NewTab />}
+                  </span>
+                  <Arrow direction={p.internal ? 'right' : 'out'} />
                 </a>
-              )}
-              {project.note && <p className="prow__note">{project.note}</p>}
+                {p.note && <span className="entry__note">{p.note}</span>}
+              </p>
             </div>
-          )}
-        </div>
-      </article>
-    </li>
+          </article>
+        ))}
+      </div>
+      <Closing onNavigate={onNavigate} />
+    </>
   )
 }

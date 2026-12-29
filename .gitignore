@@ -53,3 +53,4 @@ dist-ssr
 **/.impeccable/live/*.png
 # impeccable-ignore-end
 .claude/skills/impeccable/scripts/bin/
+.prerender

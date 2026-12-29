@@ -6,13 +6,13 @@
 // Environment variables (Vercel project → Settings → Environment Variables):
 //   RESEND_API_KEY  required. A Resend API key.
 //   CONTACT_TO      optional. Where enquiries go (default pacinprogress87@gmail.com).
-//   CONTACT_FROM    optional. The sender (default "Pac AI <onboarding@resend.dev>").
+//   CONTACT_FROM    optional. The sender (default "PacOS <onboarding@resend.dev>").
 //                   Resend's test sender only delivers to the email you signed up
 //                   to Resend with; verify pacai.io in Resend to send from your
-//                   own domain, e.g. "Pac AI <hello@pacai.io>".
+//                   own domain, e.g. "PacOS <hello@pacai.io>".
 
 const DEFAULT_TO = 'pacinprogress87@gmail.com'
-const DEFAULT_FROM = 'Pac AI <onboarding@resend.dev>'
+const DEFAULT_FROM = 'PacOS <onboarding@resend.dev>'
 const MAX_BODY = 20_000
 
 const json = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } })

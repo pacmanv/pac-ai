@@ -1,0 +1,1593 @@
+/* ---------- ground ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--carbon);
+  color-scheme: dark;
+  scrollbar-color: var(--steel) var(--carbon);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header);
+}
+
+body {
+  margin: 0;
+  background: var(--carbon);
+  color: var(--concrete);
+  font: 400 var(--size-body) / 1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+img[data-pixelated] {
+  image-rendering: pixelated;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 48ch;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--carbon);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--lime));
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  background: var(--lime);
+  color: var(--carbon);
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* the two pale grounds */
+.hero__slab,
+.build,
+.human,
+.about,
+.beam {
+  --focus: var(--carbon);
+  color: var(--carbon);
+  caret-color: var(--carbon);
+}
+
+.hero__slab,
+.build {
+  background: var(--concrete) url('../assets/brand/concrete.webp') 0 0 / 640px;
+}
+
+/* ---------- type ---------- */
+
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.display--xl {
+  font-size: var(--size-xl);
+}
+
+.display--l {
+  font-size: var(--size-l);
+}
+
+.display--m {
+  font-size: var(--size-m);
+  line-height: 1.04;
+}
+
+.display--s {
+  font-size: var(--size-s);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* see Kerned in Chrome.tsx */
+.kern-fi {
+  letter-spacing: 0.035em;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 24rem);
+  align-items: end;
+  gap: calc(var(--u) * 3) var(--gap);
+  padding: 0 var(--edge);
+}
+
+/* a structural line that runs out across the section as it arrives */
+.head::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--u) * -4);
+  left: var(--edge);
+  right: 0;
+  height: var(--rule);
+  background: currentColor;
+  transform: scaleX(clamp(0, var(--p, 1) * 2.4, 1));
+  transform-origin: 0 50%;
+}
+
+.head__lead {
+  font-size: var(--size-lead);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ---------- links and buttons ---------- */
+
+.arrow {
+  flex: none;
+  transition: translate var(--move) var(--settle);
+}
+
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% var(--hair) no-repeat;
+  padding-bottom: 0.12em;
+  transition: background-size var(--move) var(--slide);
+}
+
+.link--strong {
+  background-size: 100% var(--rule);
+  font-weight: 600;
+}
+
+button.link {
+  border: 0;
+  background-color: transparent;
+  padding-inline: 0;
+  cursor: pointer;
+}
+
+.link .arrow {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.08em;
+}
+
+/* A shutter: the fill slides across on hover and the label stays put. */
+.btn {
+  --face: var(--carbon);
+  --mark: var(--concrete);
+  --over: var(--lime);
+  --over-mark: var(--carbon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 5);
+  min-height: 3.75rem;
+  padding: 0 calc(var(--u) * 3);
+  border: 0;
+  background: linear-gradient(var(--over), var(--over)) 0 0 / 0% 100% no-repeat var(--face);
+  color: var(--mark);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-size var(--move) var(--slide), color var(--quick) linear 160ms;
+}
+
+.btn--lime {
+  --face: var(--lime);
+  --mark: var(--carbon);
+  --over: var(--concrete);
+  --focus: var(--concrete);
+}
+
+.btn[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .btn:hover:not([aria-disabled='true']) {
+    background-size: 100% 100%;
+    color: var(--over-mark);
+  }
+
+  .btn:hover .arrow {
+    translate: 0.35rem 0;
+  }
+
+  .link:hover {
+    background-size: 0% var(--rule);
+    background-position: 100% 100%;
+  }
+}
+
+/* label that is swapped for another, like a plate in a frame */
+.swap {
+  position: relative;
+  display: inline-grid;
+  overflow: clip;
+}
+
+.swap > span,
+.swap::after {
+  grid-area: 1 / 1;
+  transition: transform var(--move) var(--slide);
+}
+
+.swap::after {
+  content: attr(data-hover) / '';
+  transform: translateY(110%);
+}
+
+@media (hover: hover) {
+  .btn:hover .swap > span {
+    transform: translateY(-110%);
+  }
+
+  .btn:hover .swap::after {
+    transform: none;
+  }
+}
+
+/* ---------- reveals ---------- */
+
+.cut {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.cut__type {
+  display: block;
+  transition: transform var(--assemble) var(--slide) calc(var(--line, 0) * 90ms);
+}
+
+.cut.is-waiting .cut__type {
+  transform: translateY(112%);
+}
+
+/* a screenshot behind a sliding cover */
+.feature__shot,
+.entry__shot,
+.human__photo,
+.made__shot {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.feature__shot img,
+.entry__shot img,
+.human__photo img,
+.made__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: clip-path var(--assemble) var(--slide), scale var(--assemble) var(--settle);
+  clip-path: inset(0);
+}
+
+.human__photo img {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 105%;
+  transform: translateY(calc((var(--p, 0.5) - 1) * 4.7%));
+}
+
+.is-waiting img {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* every project screenshot, everywhere, is 4:3 and shown whole */
+.feature__shot,
+.entry__shot,
+.made__shot,
+.drawer__shot {
+  aspect-ratio: 4 / 3;
+}
+
+/* big enough to read, small enough that picture and words share one screen */
+.feature__shot,
+.entry__shot {
+  width: 100%;
+  max-width: 44rem;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: var(--header);
+  padding: 0 var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  view-transition-name: header;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--carbon);
+  transform: translateY(-100%);
+  transition: transform var(--move) var(--slide);
+}
+
+.header[data-solid]::before {
+  transform: none;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  font: 400 1.125rem/1 var(--display);
+}
+
+/* over the hero the logo says the name; the small one slides in once the logo has gone */
+.header[data-over-logo] .header__brand {
+  transition: transform var(--move) var(--slide);
+}
+
+.header[data-over-logo]:not([data-solid]) .header__brand:not(:focus-visible) {
+  transform: translateY(calc(var(--header) * -1));
+}
+
+.header__nav {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.header__link {
+  position: relative;
+  padding: calc(var(--u) * 1.5) 0;
+  font-weight: 500;
+}
+
+/* active and hovered pages get the lime key */
+.header__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 0.75);
+  width: 100%;
+  height: 3px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--move) var(--slide);
+}
+
+.header__link[aria-current]::after {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .header__link:hover::after {
+    transform: none;
+  }
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  /* the logo is as big as the first screen allows */
+  --logo-w: min(84vw, 122svh, 165svh - 23rem);
+  --bite: calc(var(--logo-w) * 0.052);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.hero__stage {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--u) * 3);
+  padding-left: var(--edge);
+}
+
+.logo {
+  position: relative;
+  width: var(--logo-w);
+  aspect-ratio: 2216 / 1262;
+  margin-bottom: calc(var(--bite) * -1);
+  transform: translateY(calc(var(--p, 0) * 9%));
+}
+
+.logo__section,
+.logo__lime {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo__section img {
+  width: 100%;
+  height: 100%;
+}
+
+/* the logo stands on the slab, so it throws a shadow there (and only there) */
+.logo__shadow {
+  position: absolute;
+  left: -5.5%;
+  top: -10%;
+  width: 118%;
+  max-width: none;
+  opacity: 0.5;
+  clip-path: inset(75.6% 0 0 0);
+}
+
+/* guide lines at the logo's own section joints; the sections run along them */
+.logo__rails i {
+  position: absolute;
+  top: -20%;
+  bottom: var(--bite);
+  width: var(--hair);
+  background: var(--steel);
+  opacity: 0.22;
+}
+
+/* the build clip, lined up so its last frame lands exactly on the still logo */
+.logo__build {
+  position: absolute;
+  left: -11.92%;
+  top: -11.59%;
+  width: 121.44%;
+  height: 119.95%;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo[data-build='playing'] .logo__build {
+  opacity: 1;
+  transition: opacity 160ms linear;
+}
+
+.logo[data-build='done'] .logo__build {
+  transition: opacity 320ms linear;
+}
+
+.hero__slab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--gap) * 1.5);
+  padding: calc(var(--bite) + var(--u) * 2) var(--edge) calc(var(--u) * 4);
+}
+
+.hero__title {
+  /* starts where the P's leg ends */
+  padding-left: calc(var(--logo-w) * 0.185);
+  font: 400 clamp(2.5rem, min(5.7vw, 10.4svh), 6.5rem) / 0.95 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.hero__title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__copy {
+  font-size: var(--size-lead);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.hero__scope {
+  margin-top: var(--u);
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 2) calc(var(--u) * 4);
+  margin-top: calc(var(--u) * 3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Larger screens give the build clip (useLogoBuild.ts) this long to be ready. */
+  @media (min-width: 761px) and (scripting: enabled) {
+    .logo {
+      --hold: 1800ms;
+    }
+  }
+
+  /* 1. rails drop, 2. sections slide in along them, 3. the lime comes on, once */
+  .logo__rails i {
+    animation: rail 700ms var(--slide) calc(var(--i) * 50ms) backwards;
+    transform-origin: 50% 0;
+  }
+
+  .logo__section img {
+    animation: section var(--assemble) var(--slide) calc(var(--hold, 0ms) + 180ms + var(--i) * 85ms) backwards;
+  }
+
+  .logo__shadow {
+    animation: shade 500ms linear calc(var(--hold, 0ms) + 1000ms) backwards;
+  }
+
+  .logo__lime {
+    animation: activate 620ms var(--slide) calc(var(--hold, 0ms) + 1480ms) backwards;
+  }
+
+  /* the clip is running: it stands in for the still logo and its shadow lands with the blocks */
+  .logo[data-build='playing'] :is(.logo__section, .logo__lime) {
+    visibility: hidden;
+  }
+
+  .logo[data-build='playing'] .logo__shadow {
+    animation: shade-late 500ms linear 1100ms backwards;
+  }
+
+  .logo[data-build='done'] :is(.logo__section img, .logo__lime, .logo__shadow, .logo__rails i) {
+    animation: none;
+  }
+
+  @keyframes shade-late {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rail {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes section {
+    from {
+      transform: translate(var(--x), var(--y));
+    }
+  }
+
+  @keyframes shade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes activate {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* ---------- selected work ---------- */
+
+.work {
+  padding: var(--section) 0;
+}
+
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+  margin-top: calc(var(--section) * 0.6);
+  padding: 0 var(--edge);
+}
+
+.work .head + .feature {
+  margin-top: calc(var(--u) * 8);
+}
+
+/* sides alternate; sizes never do */
+.feature:nth-of-type(even) .feature__shot {
+  order: 1;
+  justify-self: end;
+}
+
+.feature__slab {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+
+.feature__slab p {
+  max-width: 38ch;
+  color: var(--steel);
+}
+
+.feature__slab .feature__problem {
+  color: var(--concrete);
+  font-size: var(--size-lead);
+  line-height: 1.35;
+}
+
+/* the whole feature is one link, drawn on the title */
+.feature h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.feature__slab .feature__go {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.5);
+  color: var(--concrete);
+  font-weight: 600;
+}
+
+.feature__go span {
+  background: linear-gradient(var(--lime), var(--lime)) 0 100% / 0% var(--rule) no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size var(--move) var(--slide);
+}
+
+@media (hover: hover) {
+  .feature:hover .feature__go span {
+    background-size: 100% var(--rule);
+  }
+
+  .feature:hover .feature__go .arrow {
+    translate: 0.35rem 0;
+  }
+
+  .feature:hover .feature__shot img,
+  .entry__shot:hover img {
+    scale: 1.025;
+  }
+}
+
+.drawers {
+  margin: var(--section) var(--edge) 0;
+  border-bottom: var(--hair) solid var(--steel);
+}
+
+.drawer {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 15rem;
+  align-items: center;
+  gap: var(--gap);
+  padding: calc(var(--u) * 3) 0;
+  border-top: var(--hair) solid var(--steel);
+}
+
+.drawer__text {
+  color: var(--steel);
+  max-width: 36ch;
+}
+
+.drawer__shot {
+  overflow: clip;
+}
+
+.drawer__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale var(--assemble) var(--settle);
+}
+
+.drawer:is(:hover, :focus-visible) img {
+  scale: 1.025;
+}
+
+.work__more {
+  padding: calc(var(--u) * 5) var(--edge) 0;
+}
+
+/* ---------- what I build ---------- */
+
+.build {
+  padding: var(--section) 0;
+}
+
+.rows {
+  margin: calc(var(--u) * 9) var(--edge) 0;
+  border-bottom: var(--rule) solid var(--carbon);
+}
+
+.row {
+  border-top: var(--rule) solid var(--carbon);
+}
+
+.row__head {
+  font: inherit;
+}
+
+.row__head button {
+  --key: clamp(0.9rem, 1.6vw, 1.5rem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  width: 100%;
+  padding: calc(var(--u) * 2.75) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* closed: the key is out of the slot. Open: it slides in and pushes the title along. */
+.row__key {
+  position: absolute;
+  left: 0;
+  width: var(--key);
+  height: calc(var(--size-m) * 0.95);
+  background: var(--lime);
+  box-shadow: inset 0 0 0 var(--rule) var(--carbon);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--move) var(--slide);
+}
+
+.row__title {
+  font: 400 var(--size-m) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  transition: transform var(--move) var(--slide);
+}
+
+.row__sign {
+  flex: none;
+}
+
+.row__post {
+  transform-origin: 50% 50%;
+  transition: transform var(--move) var(--slide);
+}
+
+.row[data-open] .row__key {
+  transform: none;
+}
+
+.row[data-open] .row__title {
+  transform: translateX(calc(var(--key) * 1.8));
+}
+
+.row[data-open] .row__post {
+  transform: scaleY(0);
+}
+
+@media (hover: hover) {
+  .row:not([data-open]) button:hover .row__key {
+    transform: scaleX(0.35);
+  }
+
+  .row:not([data-open]) button:hover .row__title {
+    transform: translateX(var(--key));
+  }
+}
+
+.row__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--move) var(--slide), visibility 0s var(--move);
+}
+
+.row[data-open] .row__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.row__clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.row__body {
+  display: grid;
+  grid-template-columns: 5fr 4fr 4fr;
+  gap: calc(var(--u) * 4) var(--gap);
+  padding: calc(var(--u) * 1) 0 calc(var(--u) * 6) clamp(1.6rem, 2.9vw, 2.7rem);
+}
+
+.row__purpose {
+  font-size: var(--size-lead);
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+.row__body h4 {
+  margin-bottom: var(--u);
+  font-size: var(--size-body);
+  font-weight: 700;
+}
+
+.row__uses li + li {
+  margin-top: calc(var(--u) * 0.75);
+}
+
+.row__uses li {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.row__note {
+  max-width: 34ch;
+  margin-block: var(--u);
+}
+
+/* ---------- the approach ---------- */
+
+.approach {
+  padding: var(--section) 0;
+  background: var(--graphite) url('../assets/brand/steel.webp') 0 0 / 512px;
+  overflow: clip;
+}
+
+.beams {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: calc(var(--u) * 10) 0 0;
+}
+
+.beam {
+  /* 0 = apart, 1 = locked. Each beam starts a little after the one above it. */
+  --t: clamp(0, (var(--p, 1) - var(--i) * 0.16) * 2.4, 1);
+  --pin: clamp(0, (var(--t) - 0.8) * 5, 1);
+  position: relative;
+  grid-column: calc(1 + var(--i) * 2) / span 6;
+  display: grid;
+  align-content: space-between;
+  gap: calc(var(--u) * 4);
+  min-height: 12.5rem;
+  padding: calc(var(--u) * 3.5) calc(var(--u) * 5) calc(var(--u) * 3.5) var(--edge);
+  background: var(--concrete) url('../assets/brand/concrete.webp') calc(var(--i) * 210px) calc(var(--i) * 170px) / 640px;
+  transform: translateX(calc((1 - var(--t)) * var(--from) * 16vw));
+}
+
+.beam:nth-child(2) {
+  background-color: var(--concrete-2);
+  background-blend-mode: multiply;
+}
+
+.beam:nth-child(3) {
+  background-color: var(--concrete-3);
+  background-blend-mode: multiply;
+}
+
+.beam:nth-child(4) {
+  background-color: var(--steel);
+  background-blend-mode: multiply;
+}
+
+.beam__title {
+  font: 400 var(--size-l) / 0.95 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.beam p {
+  font-size: var(--size-lead);
+  line-height: 1.38;
+  max-width: 40ch;
+}
+
+/* the pin sits across the joint with the beam above */
+.beam__pin {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--u) * -4);
+  right: calc(100% / 6 * 2 + var(--u) * 1.5);
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 8);
+  background: var(--graphite) url('../assets/brand/steel.webp') 0 0 / 512px;
+  transform: scaleY(var(--pin));
+  transform-origin: 50% 0;
+}
+
+.beam__pin::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 1.5) calc(50% - 3px);
+  background: var(--lime);
+}
+
+/* ---------- the human ---------- */
+
+.human {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  background: var(--steel);
+}
+
+.human__photo {
+  grid-column: 1 / 6;
+  min-height: 100%;
+}
+
+.human__photo img {
+  object-position: 50% 20%;
+}
+
+.human__text {
+  grid-column: 6 / 13;
+  display: grid;
+  align-content: center;
+  gap: calc(var(--u) * 3);
+  padding: var(--section) var(--edge) var(--section) calc(var(--gap) * 2);
+}
+
+.human__text h2 {
+  /* the greeting leans over the edge of the photograph */
+  position: relative;
+  z-index: 1;
+  margin-left: calc(var(--gap) * -2 - 7vw);
+  margin-bottom: calc(var(--u) * 2);
+  font-size: var(--size-xl);
+}
+
+.human__lead {
+  font-size: clamp(1.3rem, 2vw, 1.875rem);
+  line-height: 1.34;
+  max-width: 34ch;
+}
+
+/* ---------- contact ---------- */
+
+.talk {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--u) * 10) var(--gap);
+  padding: var(--section) var(--edge);
+}
+
+.talk .display--xl {
+  grid-column: 1 / -1;
+}
+
+.display--xl .cut:nth-child(2) {
+  /* the second line answers the first, one step in */
+  margin-left: 1.1em;
+}
+
+.talk__aside {
+  grid-column: 1 / 5;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 4);
+  color: var(--steel);
+}
+
+.talk__aside .link {
+  color: var(--concrete);
+  overflow-wrap: anywhere;
+}
+
+.talk__lead {
+  color: var(--concrete);
+  font-size: var(--size-lead);
+  line-height: 1.4;
+}
+
+.form {
+  grid-column: 6 / 13;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 4) var(--gap);
+}
+
+.form--sent {
+  grid-template-columns: 1fr;
+  justify-items: start;
+}
+
+.field {
+  scroll-margin-top: calc(var(--header) + var(--u) * 3);
+  display: grid;
+  gap: var(--u);
+  font-weight: 600;
+}
+
+.field--wide,
+.form__error {
+  grid-column: 1 / -1;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: calc(var(--u) * 1.75) calc(var(--u) * 2);
+  border: 0;
+  border-bottom: var(--rule) solid var(--steel);
+  border-radius: 0;
+  background: var(--graphite);
+  font-weight: 400;
+  font-size: var(--size-lead);
+  line-height: 1.4;
+  caret-color: var(--lime);
+  transition: border-color var(--quick) linear;
+}
+
+.field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.field :is(input, textarea):focus {
+  outline: 3px solid var(--lime);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.form .btn {
+  justify-self: start;
+  min-width: 14rem;
+}
+
+.form__error {
+  --focus: var(--carbon);
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 3);
+  background: var(--concrete);
+  color: var(--carbon);
+  max-width: none;
+}
+
+/* what to fix, under the field it belongs to */
+.field__error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--u);
+  font-weight: 500;
+}
+
+.field__error::before {
+  content: '';
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--lime);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--lime);
+}
+
+.form__note {
+  grid-column: 1 / -1;
+  color: var(--steel);
+}
+
+.form__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* as a page of its own, clear of the fixed header */
+main > .talk:first-child {
+  padding-top: calc(var(--header) + var(--u) * 10);
+}
+
+/* ---------- footer and closing ---------- */
+
+.closing {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 7);
+  padding: var(--section) var(--edge);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2) var(--gap);
+  padding: calc(var(--u) * 4) var(--edge);
+  border-top: var(--hair) solid var(--graphite);
+  color: var(--steel);
+  font-size: var(--size-small);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u) calc(var(--u) * 3.5);
+}
+
+.footer .link {
+  background-size: 0% var(--hair);
+}
+
+@media (hover: hover) {
+  .footer .link:hover {
+    background-size: 100% var(--hair);
+    background-position: 0 100%;
+    color: var(--concrete);
+  }
+}
+
+/* ---------- work page ---------- */
+
+.page-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: calc(var(--u) * 5) var(--gap);
+  padding: calc(var(--header) + var(--u) * 10) var(--edge) calc(var(--u) * 10);
+}
+
+.page-head h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(3rem, 13vw, 14rem);
+  line-height: 0.88;
+  margin-left: -0.05em;
+}
+
+.page-head .head__lead {
+  grid-column: 1 / 6;
+}
+
+.page-head__index {
+  grid-column: 7 / 13;
+}
+
+.page-head__index ul {
+  columns: 2;
+  column-gap: var(--gap);
+}
+
+.page-head__index li {
+  padding: calc(var(--u) * 0.75) 0;
+  break-inside: avoid;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+  padding: calc(var(--section) * 0.6) var(--edge);
+  scroll-margin-top: var(--header);
+}
+
+.entry:nth-child(even) .entry__shot {
+  order: 1;
+  justify-self: end;
+}
+
+.entry__text {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+
+/* every second entry is set on concrete */
+.entry:nth-child(even) {
+  --focus: var(--carbon);
+  background: var(--concrete) url('../assets/brand/concrete.webp') 0 0 / 640px;
+  color: var(--carbon);
+}
+
+.entry:nth-child(odd) .btn {
+  --face: var(--concrete);
+  --mark: var(--carbon);
+}
+
+.entry__kind,
+.entry__made,
+.entry__note {
+  color: var(--steel);
+}
+
+.entry:nth-child(even) :is(.entry__kind, .entry__made, .entry__note) {
+  color: var(--ink-soft);
+}
+
+.entry__kind {
+  margin-top: calc(var(--u) * -1);
+}
+
+.entry__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 2) calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 2);
+}
+
+/* ---------- about page ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  padding-top: var(--header);
+  background: var(--steel);
+}
+
+.about__photo {
+  grid-column: 1 / 6;
+  grid-row: 1 / 3;
+  position: relative;
+}
+
+.about__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.about__title {
+  grid-column: 5 / 13;
+  grid-row: 1;
+  z-index: 1;
+  padding: calc(var(--u) * 10) var(--edge) 0 1.5vw;
+  font-size: clamp(3rem, 9.4vw, 10rem);
+}
+
+.about__text {
+  grid-column: 6 / 13;
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 7) var(--edge) var(--section) calc(var(--gap) * 2);
+}
+
+.made {
+  padding: var(--section) var(--edge) 0;
+}
+
+.made ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--u) * 6) var(--gap);
+  margin-top: calc(var(--u) * 8);
+}
+
+.made a {
+  display: grid;
+  gap: calc(var(--u) * 2.5);
+}
+
+.made li p {
+  margin-top: var(--u);
+  color: var(--steel);
+  max-width: 34ch;
+}
+
+/* ---------- page change: the new page slides up like a shutter; the header holds still ---------- */
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: shutter 640ms var(--slide) both;
+}
+
+::view-transition-group(header) {
+  z-index: 1;
+}
+
+@keyframes shutter {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1080px) {
+  .drawer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 13rem;
+  }
+
+  .row__body {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row__purpose {
+    grid-column: 1 / -1;
+  }
+
+  .beam {
+    grid-column: calc(1 + var(--i)) / span 9;
+  }
+
+  .beam__pin {
+    right: calc(100% / 9 + var(--u) * 1.5);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero__slab {
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 5);
+    padding-bottom: calc(var(--u) * 8);
+  }
+
+  .hero__title {
+    font-size: 8.4vw;
+  }
+
+  .hero__side {
+    padding-left: calc(var(--logo-w) * 0.185);
+  }
+}
+
+@media (min-width: 961px) and (max-height: 700px) {
+  .hero__scope {
+    display: none;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --header: 4rem;
+  }
+
+  .hero {
+    --logo-w: 104vw;
+    --bite: 5.4vw;
+  }
+
+  .hero__stage {
+    padding: calc(var(--header) + var(--u) * 5) 0 0;
+  }
+
+  .logo {
+    left: -1vw;
+  }
+
+  .hero__slab {
+    padding: calc(var(--bite) + var(--u) * 5) var(--edge) calc(var(--u) * 7);
+  }
+
+  .hero__title {
+    padding-left: 0;
+    font-size: 11.9vw;
+  }
+
+  .hero__side {
+    padding-left: 0;
+  }
+
+  .head,
+  .talk,
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .human,
+  .about,
+  .page-head {
+    display: block;
+  }
+
+  .feature,
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--u) * 3);
+  }
+
+  .feature:nth-of-type(even) .feature__shot,
+  .entry:nth-child(even) .entry__shot {
+    order: 0;
+  }
+
+  .drawer {
+    grid-template-columns: 1fr 6.5rem;
+    gap: var(--u) var(--gap);
+    padding: calc(var(--u) * 2.5) 0;
+  }
+
+  .drawer__shot {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .drawer__title {
+    align-self: end;
+  }
+
+  .drawer__text {
+    align-self: start;
+    font-size: var(--size-small);
+  }
+
+  .row__body {
+    grid-template-columns: 1fr;
+  }
+
+  .beam {
+    grid-column: 1 / -1;
+    min-height: 0;
+    margin-right: calc((3 - var(--i)) * 5vw);
+    transform: translateX(calc((1 - var(--t)) * var(--from) * 8vw));
+  }
+
+  .beam__title {
+    font-size: clamp(2.2rem, 11vw, 4rem);
+  }
+
+  .beam__pin {
+    right: calc(var(--u) * 5);
+    top: calc(var(--u) * -3);
+    width: calc(var(--u) * 4);
+    height: calc(var(--u) * 6);
+  }
+
+  .human__photo,
+  .about__photo {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    margin-right: calc(var(--edge) * 2);
+  }
+
+  .human__text,
+  .about__text {
+    padding: 0 var(--edge) var(--section);
+  }
+
+  .human__text h2,
+  .about__title {
+    position: relative;
+    margin: calc(var(--u) * 5) 0 calc(var(--u) * 2);
+    padding: 0;
+    font-size: clamp(3rem, 16vw, 7rem);
+  }
+
+  .about__title {
+    padding-inline: var(--edge);
+  }
+
+  .about__text {
+    padding-top: calc(var(--u) * 3);
+  }
+
+  .talk > *,
+  .form > * {
+    grid-column: 1;
+  }
+
+  .talk {
+    gap: calc(var(--u) * 6);
+  }
+
+  .display--xl .cut:nth-child(2) {
+    margin-left: 0;
+  }
+
+  .form .btn {
+    width: 100%;
+  }
+
+  .page-head h1 {
+    font-size: 17vw;
+  }
+
+  .page-head .head__lead {
+    margin-top: calc(var(--u) * 3);
+  }
+
+  .page-head__index {
+    margin-top: calc(var(--u) * 4);
+  }
+
+  .page-head__index ul {
+    columns: 1;
+  }
+
+  .page-head__index a {
+    display: inline-block;
+    padding-block: var(--u) 0.2em;
+  }
+
+  .entry__go .btn {
+    width: 100%;
+  }
+
+  .made ul {
+    grid-template-columns: 1fr;
+  }
+
+  .footer nav a {
+    padding-block: var(--u);
+  }
+}
+
+/* very narrow, or a phone with its text size turned up: the mark alone, so the links still fit */
+@media (max-width: 22.4rem) {
+  .header__brand span {
+    display: none;
+  }
+
+  .header__brand {
+    margin-right: auto;
+  }
+}
+
+/* ---------- reduced motion: everything is already in its final place ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}
