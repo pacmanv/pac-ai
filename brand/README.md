@@ -5,6 +5,7 @@
 | File | Made from it |
 | --- | --- |
 | `pacos/pacos-wordmark.webp` | `src/assets/brand/pacos-unlit-*` (the lettering cut out, lights off), `pacos-lime-*` (only the lit parts) and `pacos-shadow`; also `public/og-image.png` |
+| Logo build clip approved by Pac on 2026-12-29 (kept outside the repo, 13 MB) | `src/assets/brand/pacos-build.webm` and `.mp4`: background removed, colour in the top two thirds, transparency in the bottom third |
 | `pacos/pacos-p-mark.jpeg` | `src/assets/brand/mark.webp` (the single P mark, cut out, for the header); the favicons and the iPhone icon |
 
 The cut-outs were traced by hand along the lettering's edges and enlarged 2x with ESRGAN. Nothing was redrawn.

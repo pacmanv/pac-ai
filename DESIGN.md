@@ -89,7 +89,8 @@ material, content sits on hard edges, and parts slide into place.
 One idea: heavy parts on rails. They leave slowly, travel fast and stop dead (`--slide`).
 
 - `--quick` 180ms for colour, `--move` 520ms for controls, `--assemble` 900ms for sections.
-- **Hero, once per load:** guide lines drop, six sections of the logo slide into fixed windows cut along its own joints, then the lime comes on in one sweep. About two seconds. The headline, text and buttons are there from the first frame.
+- **Hero entrance in CSS, once per load:** guide lines drop, six sections of the logo slide into fixed windows cut along its own joints, then the lime comes on in one sweep. About two seconds. The headline, text and buttons are there from the first frame.
+- **Logo build (screens over 760px):** a silent 3.6 second clip of the blocks closing up, played once per visit, drawn with transparency over the still logo (`useLogoBuild.ts`). The headline and buttons never wait for it. If it isn't ready in 1.8 seconds, the CSS entrance runs instead. Phones always use the CSS entrance; reduced motion and data saver never load the clip.
 - **On scroll:** headings slide out from behind a cut edge, screenshots are uncovered from the left, section lines run out, beams close up. Project screenshots hold still once uncovered.
 - **Between pages:** the new page rises like a shutter and the header holds still.
 - Fades are not part of the language. Scrolling is never intercepted.

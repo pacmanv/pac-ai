@@ -489,6 +489,27 @@ button.link {
   opacity: 0.22;
 }
 
+/* the build clip, lined up so its last frame lands exactly on the still logo */
+.logo__build {
+  position: absolute;
+  left: -11.92%;
+  top: -11.59%;
+  width: 121.44%;
+  height: 119.95%;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo[data-build='playing'] .logo__build {
+  opacity: 1;
+  transition: opacity 160ms linear;
+}
+
+.logo[data-build='done'] .logo__build {
+  transition: opacity 320ms linear;
+}
+
 .hero__slab {
   display: grid;
   grid-template-columns: auto minmax(0, 30rem);
@@ -535,6 +556,13 @@ button.link {
     scroll-behavior: smooth;
   }
 
+  /* Larger screens give the build clip (useLogoBuild.ts) this long to be ready. */
+  @media (min-width: 761px) and (scripting: enabled) {
+    .logo {
+      --hold: 1800ms;
+    }
+  }
+
   /* 1. rails drop, 2. sections slide in along them, 3. the lime comes on, once */
   .logo__rails i {
     animation: rail 700ms var(--slide) calc(var(--i) * 50ms) backwards;
@@ -542,15 +570,34 @@ button.link {
   }
 
   .logo__section img {
-    animation: section var(--assemble) var(--slide) calc(180ms + var(--i) * 85ms) backwards;
+    animation: section var(--assemble) var(--slide) calc(var(--hold, 0ms) + 180ms + var(--i) * 85ms) backwards;
   }
 
   .logo__shadow {
-    animation: shade 500ms linear 1000ms backwards;
+    animation: shade 500ms linear calc(var(--hold, 0ms) + 1000ms) backwards;
   }
 
   .logo__lime {
-    animation: activate 620ms var(--slide) 1480ms backwards;
+    animation: activate 620ms var(--slide) calc(var(--hold, 0ms) + 1480ms) backwards;
+  }
+
+  /* the clip is running: it stands in for the still logo and its shadow lands with the blocks */
+  .logo[data-build='playing'] :is(.logo__section, .logo__lime) {
+    visibility: hidden;
+  }
+
+  .logo[data-build='playing'] .logo__shadow {
+    animation: shade-late 500ms linear 1100ms backwards;
+  }
+
+  .logo[data-build='done'] :is(.logo__section img, .logo__lime, .logo__shadow, .logo__rails i) {
+    animation: none;
+  }
+
+  @keyframes shade-late {
+    from {
+      opacity: 0;
+    }
   }
 
   @keyframes rail {

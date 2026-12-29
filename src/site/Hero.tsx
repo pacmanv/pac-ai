@@ -5,6 +5,7 @@ import unlit from '../assets/brand/pacos-unlit-2216.webp'
 import unlitSmall from '../assets/brand/pacos-unlit-1200.webp'
 import { HERO } from './content'
 import { Arrow } from './Chrome'
+import { useLogoBuild } from './useLogoBuild'
 
 const SIZES = '(max-width: 760px) 95vw, min(84vw, 122svh)'
 
@@ -25,10 +26,11 @@ const SECTIONS = [
 const RAILS = [0.4, 38.9, 54.9, 68.3, 84.7, 99.3]
 
 export function Hero() {
+  const { canvas, state } = useLogoBuild()
   return (
     <section className="hero" aria-labelledby="hero-title" data-scrub="leave">
       <div className="hero__stage">
-        <div className="logo" role="img" aria-label="PacOS">
+        <div className="logo" role="img" aria-label="PacOS" data-build={state}>
           <div className="logo__rails" aria-hidden="true">
             {RAILS.map((x, i) => (
               <i key={x} style={{ left: `${x}%`, '--i': i }} />
@@ -41,6 +43,7 @@ export function Hero() {
             </div>
           ))}
           <img className="logo__lime" src={lime} srcSet={`${limeSmall} 1200w, ${lime} 2216w`} sizes={SIZES} alt="" width="2216" height="1262" />
+          <canvas className="logo__build" ref={canvas} width="1600" height="900" aria-hidden="true" />
         </div>
       </div>
 
