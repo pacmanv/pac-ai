@@ -16,7 +16,7 @@ export default function Home({ onNavigate }: { onNavigate: Navigate }) {
       <Approach />
       <section className="human" aria-labelledby="human-title">
         <figure className="human__photo" data-cut data-scrub="through">
-          <img src={portrait} alt="Pac, smiling, in a navy blazer and white shirt" width="720" height="1080" loading="lazy" decoding="async" />
+          <img src={portrait} alt="Pac, smiling, in a beige knitted polo" width="800" height="1200" loading="lazy" decoding="async" />
         </figure>
         <div className="human__text">
           <h2 id="human-title" className="display display--l">

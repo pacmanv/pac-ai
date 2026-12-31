@@ -11,7 +11,7 @@ export default function About({ onNavigate }: { onNavigate: Navigate }) {
     <>
       <section className="about" aria-labelledby="about-title">
         <figure className="about__photo">
-          <img src={portrait} alt="Pac, smiling, in a navy blazer and white shirt" width="720" height="1080" />
+          <img src={portrait} alt="Pac, smiling, in a beige knitted polo" width="800" height="1200" />
         </figure>
         <h1 id="about-title" className="about__title display display--xl">
           <Cut lines={['Hey,', 'I’m Pac.']} />
